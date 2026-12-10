@@ -1,25 +1,37 @@
-from ebu_tt_live.bindings import ttd, tt_type, body_type, d_body_type, \
-    div_type, d_div_type, p_type, d_p_type, span_type, d_span_type, \
-    br_type, d_br_type, d_head_type, d_style_type, \
-    d_styling_type, head_type, style_type, styling, layout, d_layout_type, \
-    region_type, d_region_type, ebuttdt, StyledElementMixin
-from ebu_tt_live.bindings._ebuttm import headMetadata_type, documentMetadata
-from ebu_tt_live.bindings._ebuttdt import PercentageExtentType, \
-    PercentageOriginType, PercentageLineHeightType, \
-    CellFontSizeType, PercentageFontSizeType
-from ebu_tt_live.project import name, version
-from ebu_tt_live.errors import InvalidRegionExtentType, \
-    InvalidRegionOriginType, \
-    SemanticValidationError
-from ebu_tt_live.strings import ERR_REGION_ORIGIN_TYPE, \
-    ERR_REGION_EXTENT_TYPE, \
-    ERR_SEMANTIC_VALIDATION_EXPECTED
 import copy
 import logging
-from pyxb.binding.basis import NonElementContent, ElementContent
+
+from pyxb.binding.basis import ElementContent, NonElementContent
+
+from ebu_tt_live.bindings import (
+    StyledElementMixin,
+    body_type,
+    br_type,
+    d_body_type,
+    d_br_type,
+    d_div_type,
+    d_head_type,
+    d_layout_type,
+    d_p_type,
+    d_region_type,
+    d_span_type,
+    d_style_type,
+    d_styling_type,
+    div_type,
+    ebuttdt,
+    head_type,
+    layout,
+    p_type,
+    region_type,
+    span_type,
+    style_type,
+    styling,
+    tt_type,
+    ttd,
+)
+from ebu_tt_live.bindings._ebuttdt import CellFontSizeType
 
 log = logging.getLogger(__name__)
-
 
 DEFAULT_CELL_FONT_SIZE = CellFontSizeType('1c')
 DEFAULT_LINE_HEIGHT = 'normal'
@@ -41,8 +53,11 @@ def roundAndStrip(value, dp):
         rv = rv.rstrip('0').rstrip('.')
     return rv
 
+# NOTE: Some of the code below includes handling of SMPTE time base, which was
+# removed from version 1.0 of the specification.
 
-class EBUTT3EBUTTDConverter(object):
+
+class EBUTT3EBUTTDConverter:
 
     _media_clock = None
     _font_size_style_template = 'autogenFontStyle_{}_{}_{}'

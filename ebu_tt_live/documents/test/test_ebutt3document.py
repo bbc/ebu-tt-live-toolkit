@@ -1,11 +1,26 @@
-from unittest import TestCase
-from datetime import timedelta, datetime
-from ebu_tt_live.documents import EBUTT3Document, EBUTTAuthorsGroupControlRequest
-from ebu_tt_live.documents.base import EBUTTDocumentBase
 import os
-import six
-from ebu_tt_live.utils import compare_xml
+from datetime import datetime, timedelta
+from unittest import TestCase
+
 from pyxb.exceptions_ import MissingAttributeError, SimpleFacetValueError
+
+from ebu_tt_live.documents import (
+    EBUTT3Document,
+    EBUTT3ObjectBase,
+    EBUTTAuthorsGroupControlRequest,
+)
+from testing.utils import compare_xml
+
+
+def _file_path(filename):
+    """
+    Helper function to get the path of a file located in
+    the data/ subfolder relative to this file.
+    """
+    return os.path.join(
+        os.path.dirname(__file__),
+        'data',
+        filename)
 
 
 class TestEBUTT3Document(TestCase):
@@ -15,11 +30,11 @@ class TestEBUTT3Document(TestCase):
         document2 = EBUTT3Document("clock", 2, "testSeq", "en-GB", "local")
         self.assertTrue(document1 < document2)
         self.assertTrue(document2 > document1)
-        self.assertTrue(document1 == document1)
+        self.assertTrue(document1 == document1)  # noqa: PLR0124
         self.assertTrue(document1 <= document2)
         self.assertTrue(document2 >= document1)
-        self.assertTrue(document1 <= document1)
-        self.assertTrue(document1 >= document1)
+        self.assertTrue(document1 <= document1)  # noqa: PLR0124
+        self.assertTrue(document1 >= document1)  # noqa: PLR0124
         self.assertTrue(document1 != document2)
         self.assertTrue(document2 != document1)
 
@@ -37,8 +52,12 @@ class TestEBUTT3Document(TestCase):
         self.assertRaises(ValueError, lambda: document2 != document1)
 
     def test_availability_time(self):
-        now = datetime.now()
-        availability_time = timedelta(hours=now.hour, minutes=now.minute, seconds=now.second, microseconds=now.microsecond)
+        now = datetime.now()  # noqa: DTZ005
+        availability_time = timedelta(
+            hours=now.hour,
+            minutes=now.minute,
+            seconds=now.second,
+            microseconds=now.microsecond)
         document = EBUTT3Document("clock", 1, "testSeq1", "en-GB", "local")
         document.availability_time = availability_time
         self.assertEqual(document.availability_time, availability_time)
@@ -48,19 +67,25 @@ class TestEBUTT3Document(TestCase):
         self.assertRaises(TypeError, lambda: document.availability_time(1))
 
     def test_is_equal_dom(self):
-        xml = ""
-        file_path = os.path.join(os.path.dirname(__file__), 'data', 'document.xml')
-        with open(file_path) as xml_file:
+        xml = b''
+        file_path = _file_path('document.xml')
+        with open(file_path, 'rb') as xml_file:
             xml = xml_file.read()
         document1 = EBUTT3Document.create_from_xml(xml)
         document2 = EBUTT3Document.create_from_xml(xml)
-        self.assertTrue(compare_xml(document1.get_xml(), document2.get_xml()))
-        document2 = EBUTT3Document.create_from_xml(xml.replace('500', '3500'))
-        self.assertFalse(compare_xml(document2.get_xml(), document1.get_xml()))
+        self.assertTrue(
+            compare_xml(
+                document1.get_xml().decode('utf-8'),
+                document2.get_xml().decode('utf-8')))
+        document2 = EBUTT3Document.create_from_xml(xml.replace(b'500', b'3500'))
+        self.assertFalse(
+            compare_xml(
+                document2.get_xml().decode('utf-8'),
+                document1.get_xml().decode('utf-8')))
 
     def test_live_message_instantiate(self):
         xml = ""
-        file_path = os.path.join(os.path.dirname(__file__), 'data', 'message.xml')
+        file_path = _file_path('message.xml')
         with open(file_path) as xml_file:
             xml = xml_file.read()
         instance = EBUTTDocumentBase.create_from_xml(xml)
@@ -68,20 +93,27 @@ class TestEBUTT3Document(TestCase):
         self.assertIsInstance(instance, EBUTTAuthorsGroupControlRequest)
         self.assertEqual(instance.sequence_identifier, 'TestSequence')
         self.assertEqual(instance.sender, 'testsender')
-        self.assertEqual(instance.recipient, ['testrecipient1', 'testrecipient2'])
-        self.assertEqual(instance.payload, 'This is a message for unittesting this messaging class.')
+        self.assertEqual(
+            instance.recipient,
+            ['testrecipient1', 'testrecipient2'])
+        self.assertEqual(
+            instance.payload,
+            'This is a message for unittesting this messaging class.')
 
     def test_live_message_reserialize(self):
-        xml = ""
-        file_path = os.path.join(os.path.dirname(__file__), 'data', 'message.xml')
-        with open(file_path) as xml_file:
+        xml = b''
+        file_path = _file_path('message.xml')
+        with open(file_path, mode='rb') as xml_file:
             xml = xml_file.read()
         instance = EBUTTDocumentBase.create_from_xml(xml)
 
         re_xml = instance.get_xml()
 
-        self.assertIsInstance(re_xml, six.text_type)
-        self.assertTrue(compare_xml(xml, re_xml))
+        self.assertIsInstance(re_xml, bytes)
+        self.assertTrue(
+            compare_xml(
+                xml.decode('utf-8'),
+                re_xml.decode('utf-8')))
 
     def test_valid_authors_group_id(self):
         doc = EBUTT3Document(

@@ -5,7 +5,7 @@ from ebu_tt_live.bindings import _ebuttlm as ebuttlm
 
 # NOTE: Some of the code below includes handling of SMPTE time base, which was removed from version 1.0 of the specification.
 
-class TimeBase(object):
+class TimeBase:
     SMPTE = 'smpte'
     MEDIA = 'media'
     CLOCK = 'clock'
@@ -20,7 +20,7 @@ class SubtitleDocument(ComparableMixin):
         raise NotImplementedError()
 
 
-class DocumentSequence(object):
+class DocumentSequence:
     """
     Base class that facilitates most production-related workflows.
     The document stream should maintain the consistency across critical document attributes. It should maintain

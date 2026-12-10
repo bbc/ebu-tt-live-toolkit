@@ -1,9 +1,9 @@
 """
 Expose project variables into python code and documentation
 """
-import tomllib
 import os
-import pathlib
+
+import tomllib
 
 # When building documentation, don't assume we're in the root folder
 path = os.path.dirname(__file__)
@@ -12,6 +12,6 @@ project_toml_path = os.path.join(ebu_tt_live_dir, "pyproject.toml")
 with open(project_toml_path, "rb") as f:
     _META = tomllib.load(f)
 
-name = _META["tool"]["poetry"]["name"]
-version = _META["tool"]["poetry"]["version"]
-description = _META["tool"]["poetry"]["description"]
+name = _META["project"]["name"]
+version = _META["project"]["version"]
+description = _META["project"]["description"]

@@ -1,14 +1,12 @@
 
-from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
-from ebu_tt_live.bindings.converters.ebutt1_ebutt3 import EBUTT1EBUTT3Converter
-from ebu_tt_live.bindings.converters.timedelta_converter import \
-    FixedOffsetSMPTEtoTimedeltaConverter
-
-from ebu_tt_live.documents.ebuttd import EBUTTDDocument
-from ebu_tt_live.documents.ebutt1 import EBUTT1Document
-from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 import logging
 
+from ebu_tt_live.bindings.converters.ebutt1_ebutt3 import EBUTT1EBUTT3Converter
+from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
+from ebu_tt_live.bindings.converters.timedelta_converter import (
+    FixedOffsetSMPTEtoTimedeltaConverter,
+)
+from ebu_tt_live.documents.ebuttd import EBUTTDDocument
 
 log = logging.getLogger(__name__)
 

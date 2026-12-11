@@ -1,3 +1,4 @@
+from ebu_tt_live.documents.base import EBUTTDocumentBase
 import os
 from datetime import datetime, timedelta
 from unittest import TestCase
@@ -84,9 +85,9 @@ class TestEBUTT3Document(TestCase):
                 document1.get_xml().decode('utf-8')))
 
     def test_live_message_instantiate(self):
-        xml = ""
+        xml = b''
         file_path = _file_path('message.xml')
-        with open(file_path) as xml_file:
+        with open(file_path, mode='rb') as xml_file:
             xml = xml_file.read()
         instance = EBUTTDocumentBase.create_from_xml(xml)
 

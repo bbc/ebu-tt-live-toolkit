@@ -12,6 +12,7 @@ from ebu_tt_live.bindings import (
     styling,
 )
 from ebu_tt_live.bindings._ebuttdt import LimitedClockTimingType
+from ebu_tt_live.bindings._ebuttm import divMetadata_type, pMetadata_type
 from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 from ebu_tt_live.errors import EndOfData
 from ebu_tt_live.strings import DOC_PRODUCED, END_OF_DATA

@@ -10,14 +10,20 @@ from ebu_tt_live.bindings._ebuttdt import (
     LimitedClockTimingType,
     lineHeightType,
 )
+from ebu_tt_live.bindings.converters.ebutt1_ebutt3 import EBUTT1EBUTT3Converter
+from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
+from ebu_tt_live.bindings.converters.timedelta_converter import (
+    FixedOffsetSMPTEtoTimedeltaConverter,
+)
 from ebu_tt_live.clocks.local import LocalMachineClock
-from ebu_tt_live.node.denester import DenesterNode
 from ebu_tt_live.clocks.media import MediaClock
 from ebu_tt_live.documents import (
     EBUTT3Document,
     EBUTT3DocumentSequence,
     EBUTTDDocument,
 )
+from ebu_tt_live.documents.ebutt1 import EBUTT1Document
+from ebu_tt_live.node.denester import DenesterNode
 
 # Utility functions
 
@@ -212,7 +218,9 @@ def when_doc_generated(test_context, template_dict, template_file):
     xml_file = template_file.render(template_dict)
     # print('xml_file:')
     # print(xml_file)
-    document = EBUTT3Document.create_from_xml(xml_file)
+    document = EBUTT3Document.create_from_xml(
+        xml_file,
+        availability_time=test_context.get('availability_time'))
     test_context['document'] = document
 
 
@@ -233,21 +241,15 @@ def gen_second_document(test_context, template_dict, template_file_two):
     document2.validate()
     return document2
 
-# Calling fixtures directly is deprecated, this solution described at
-# https://docs.pytest.org/en/latest/deprecations.html#calling-fixtures-directly
-# seems to work, creating a named fixture rather than defining the "then"
-# step as a fixture directly.
-@pytest.fixture(name='gen_second_document')
-def gen_second_document_fixture(test_context, template_dict, template_file_two):
-    return gen_second_document(test_context, template_dict, template_file_two)
 
 @when('the EBU-TT-Live document is denested')
-def convert_to_ebuttd(test_context):
+def denest_ebutt3_document(test_context):
     print('denester input')
     print(test_context["document"].get_xml())
     test_context["document"] = DenesterNode.denest(test_context["document"])
     print('denester output')
     print(test_context["document"].get_xml())
+
 
 @then('the EBU-TT-Live document is valid')
 def then_ebutt3_document_valid(test_context):
@@ -257,6 +259,7 @@ def then_ebutt3_document_valid(test_context):
     print(ebutt3_document.get_xml())
     assert isinstance(ebutt3_document, EBUTT3Document)
 
+
 @when('the EBU-TT-Live document is valid')
 def when_ebutt3_document_valid(test_context):
     ebutt3_document = test_context['document']
@@ -264,6 +267,7 @@ def when_ebutt3_document_valid(test_context):
     print('valid EBU-TT-Live document:')
     print(ebutt3_document.get_xml())
     assert isinstance(ebutt3_document, EBUTT3Document)
+
 
 @when('the EBU-TT-Live document is converted to EBU-TT-D')
 def convert_to_ebuttd(test_context):
@@ -273,8 +277,10 @@ def convert_to_ebuttd(test_context):
     print(doc_xml)
     ebutt3_doc = test_context["document"]
     converted_bindings = ebuttd_converter.convert_document(ebutt3_doc.binding)
-    ebuttd_document = EBUTTDDocument.create_from_raw_binding(converted_bindings)
+    ebuttd_document = EBUTTDDocument.create_from_raw_binding(
+        converted_bindings)
     test_context['ebuttd_document'] = ebuttd_document
+
 
 # Calling fixtures directly is deprecated, this solution described at
 # https://docs.pytest.org/en/latest/deprecations.html#calling-fixtures-directly
@@ -291,10 +297,13 @@ def gen_second_document_fixture(
 @then('EBUTTD document is valid')
 def then_ebuttd_document_valid(test_context):
     ebuttd_document = test_context['ebuttd_document']
+    print('EBU-TT-D document before validation:')
+    print(ebuttd_document.get_xml().decode('utf-8'))
     ebuttd_document.validate()
     print('valid EBU-TT-D document:')
-    print(ebuttd_document.get_xml())
+    print(ebuttd_document.get_xml().decode('utf-8'))
     assert isinstance(ebuttd_document, EBUTTDDocument)
+
 
 @when('the XML is parsed as a valid EBU-TT-1 document')
 def when_document_parsed_ebutt1(test_context, template_file, template_dict):
@@ -303,14 +312,20 @@ def when_document_parsed_ebutt1(test_context, template_file, template_dict):
     ebutt1_document.validate()
     test_context['ebutt1_document'] = ebutt1_document
 
-@when('the EBU-TT-1 converter is set to use the documentIdentifier as a sequenceIdentifier')
+
+@when(
+    'the EBU-TT-1 converter is set to use the documentIdentifier as a '
+    'sequenceIdentifier')
 def when_converter_uses_docId_as_seqId(test_context):
     test_context['use_doc_id_as_seq_id'] = True
 
 
-@when('the EBU-TT-1 converter is set not to use the documentIdentifier as a sequenceIdentifier')
+@when(
+    'the EBU-TT-1 converter is set not to use the documentIdentifier as a '
+    'sequenceIdentifier')
 def when_converter_does_not_use_docId_as_seqId(test_context):
     test_context['use_doc_id_as_seq_id'] = False
+
 
 @when('the EBU-TT-1 converter is set to use a FixedOffsetSMPTEConverter')
 def when_converter_set_to_use_fixed_offset_smpte_converter(test_context):
@@ -322,7 +337,9 @@ def when_converter_set_to_use_fixed_offset_smpte_converter(test_context):
             doc_metadata = head_metadata.documentMetadata
             if doc_metadata and doc_metadata.documentStartOfProgramme:
                 start_of_programme = doc_metadata.documentStartOfProgramme
-        print('making a FixedOffsetTimedeltaConverter for start_of_programme {}'.format(start_of_programme))
+        print(
+            f'making a FixedOffsetTimedeltaConverter for start_of_programme '
+            f'{start_of_programme}')
         test_context['smpte_to_timedelta_converter'] = \
             FixedOffsetSMPTEtoTimedeltaConverter(
                 start_of_programme,
@@ -331,26 +348,30 @@ def when_converter_set_to_use_fixed_offset_smpte_converter(test_context):
                 document.dropMode
             )
     else:
-        print('tried making a FixedOffsetSMPTEConvverter but document timebase was not SMPTE')
+        print(
+            'tried making a FixedOffsetSMPTEConvverter but document timebase '
+            'was not SMPTE')
 
-@when('the document\'s timeBase is set to <timebase>')
+
+@when(**legacy_name(name='the document\'s timeBase is set to <timebase>'))
 def when_document_timebase(template_dict, timebase):
     # timeBase in ebutt1_template.xml is 'media' by default
     template_dict['timeBase'] = timebase
 
+
 @when('the EBU-TT-1 document is converted to EBU-TT-Live')
-def when_ebutt1_converted_to_ebutt3(test_context, template_file, template_dict):
+def when_ebutt1_converted_to_ebutt3(test_context):
     use_doc_id_as_seq_id = test_context.get('use_doc_id_as_seq_id', False)
     seq_id = test_context.get('converter_seq_id', 'TestConverter')
     time_converter = test_context.get('smpte_to_timedelta_converter')
     ebutt1_converter = EBUTT1EBUTT3Converter(
-        sequence_id=seq_id, 
+        sequence_id=seq_id,
         use_doc_id_as_seq_id=use_doc_id_as_seq_id)
     doc_xml = test_context["ebutt1_document"].get_xml()
     ebutt1_doc = EBUTT1Document.create_from_xml(doc_xml)
     converted_bindings = ebutt1_converter.convert_document(
         ebutt1_doc.binding,
-        smpte_to_timedelta_converter = time_converter)
+        smpte_to_timedelta_converter=time_converter)
     ebutt3_document = EBUTT3Document.create_from_raw_binding(
         converted_bindings)
     test_context['document'] = ebutt3_document
@@ -373,89 +394,111 @@ def valid_computed_begin_time(computed_begin, gen_document):
         gen_document.time_base)
     assert gen_document.computed_begin_time == computed_begin_timedelta
 
-@when('it has body begin time <body_begin>')
+
+@when(**legacy_name('it has body begin time <body_begin>'))
 def when_body_begin(body_begin, template_dict):
     template_dict['body_begin'] = body_begin
 
-@when('it has body duration <body_dur>')
+
+@when(**legacy_name('it has body duration <body_dur>'))
 def when_body_dur(body_dur, template_dict):
     template_dict['body_dur'] = body_dur
 
-@when('it has body end time <body_end>')
+
+@when(**legacy_name('it has body end time <body_end>'))
 def when_body_end(body_end, template_dict):
     template_dict['body_end'] = body_end
 
-@when('it has div begin time <div_begin>')
+
+@when(**legacy_name('it has div begin time <div_begin>'))
 def when_div_begin(div_begin, template_dict):
     template_dict['div_begin'] = div_begin
 
-@when('it has div end time <div_end>')
+
+@when(**legacy_name('it has div end time <div_end>'))
 def when_div_end(div_end, template_dict):
     template_dict['div_end'] = div_end
 
-@when('it has p begin time <p_begin>')
+
+@when(**legacy_name('it has p begin time <p_begin>'))
 def when_p_begin(p_begin, template_dict):
     template_dict['p_begin'] = p_begin
 
-@when('it has p end time <p_end>')
+
+@when(**legacy_name('it has p end time <p_end>'))
 def when_p_end(p_end, template_dict):
     template_dict['p_end'] = p_end
 
-@when('it has p1 begin time <p1_begin>')
+
+@when(**legacy_name('it has p1 begin time <p1_begin>'))
 def when_p1_begin(p1_begin, template_dict):
     template_dict['p1_begin'] = p1_begin
 
-@when('it has p1 end time <p1_end>')
+
+@when(**legacy_name('it has p1 end time <p1_end>'))
 def when_p1_end(p1_end, template_dict):
     template_dict['p1_end'] = p1_end
 
-@when('it has span1 begin time <span1_begin>')
+
+@when(**legacy_name('it has span1 begin time <span1_begin>'))
 def when_span1_begin(span1_begin, template_dict):
     template_dict['span1_begin'] = span1_begin
 
-@when('it has nestedSpan begin time <nestedSpan_begin>')
+
+@when(**legacy_name('it has nestedSpan begin time <nestedSpan_begin>'))
 def when_nestedSpan_begin(nestedSpan_begin, template_dict):
     template_dict['nestedSpan_begin'] = nestedSpan_begin
 
-@when('it has nestedSpan end time <nestedSpan_end>')
+
+@when(**legacy_name('it has nestedSpan end time <nestedSpan_end>'))
 def when_nestedSpan_end(nestedSpan_end, template_dict):
     template_dict['nestedSpan_end'] = nestedSpan_end
 
-@when('it has span1 end time <span1_end>')
+
+@when(**legacy_name('it has span1 end time <span1_end>'))
 def when_span1_end(span1_end, template_dict):
     template_dict['span1_end'] = span1_end
 
-@when('it has br <br>')
+
+@when(**legacy_name('it has br <br>'))
 def when_br(br, template_dict):
     template_dict['br'] = br
 
-@when('it has span2 begin time <span2_begin>')
+
+@when(**legacy_name('it has span2 begin time <span2_begin>'))
 def when_span2_begin(span2_begin, template_dict):
     template_dict['span2_begin'] = span2_begin
 
-@when('it has span2 end time <span2_end>')
+
+@when(**legacy_name('it has span2 end time <span2_end>'))
 def when_span2_end(span2_end, template_dict):
     template_dict['span2_end'] = span2_end
 
-@when('it has span3 begin time <span3_begin>')
-def when_span2_begin(span3_begin, template_dict):
+
+@when(**legacy_name('it has span3 begin time <span3_begin>'))
+def when_span3_begin(span3_begin, template_dict):
     template_dict['span3_begin'] = span3_begin
 
-@when('it has span3 end time <span3_end>')
+
+@when(**legacy_name('it has span3 end time <span3_end>'))
 def when_span3_end(span3_end, template_dict):
     template_dict['span3_end'] = span3_end
 
-@when('it has div_region <div_region>')
+
+@when(**legacy_name('it has div_region <div_region>'))
 def when_div_region(div_region, template_dict):
     template_dict['div_region'] = div_region
 
-@when('it has p1_region <p1_region>')
+
+@when(**legacy_name('it has p1_region <p1_region>'))
 def when_p1_region(p1_region, template_dict):
     template_dict['p1_region'] = p1_region
 
-@when('it has p2_region <p2_region>')
+
+@when(**legacy_name('it has p2_region <p2_region>'))
 def when_p2_region(p2_region, template_dict):
     template_dict['p2_region'] = p2_region
+
 
 @then(**legacy_name(name='it has computed end time <computed_end>'))
 def valid_computed_end_time(computed_end, gen_document):

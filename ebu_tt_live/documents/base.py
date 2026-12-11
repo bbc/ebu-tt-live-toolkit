@@ -1,9 +1,12 @@
+from typing import ClassVar
 
-from ebu_tt_live.utils import ComparableMixin
 from ebu_tt_live import bindings
 from ebu_tt_live.bindings import _ebuttlm as ebuttlm
+from ebu_tt_live.utils import ComparableMixin
 
-# NOTE: Some of the code below includes handling of SMPTE time base, which was removed from version 1.0 of the specification.
+# NOTE: Some of the code below includes handling of SMPTE time base, which was
+# removed from version 1.0 of the specification.
+
 
 class TimeBase:
     SMPTE = 'smpte'
@@ -87,8 +90,8 @@ class CloningDocumentSequence(DocumentSequence):
         raise NotImplementedError()
 
 
-class EBUTTDocumentBase(object):
-    message_type_mapping = {}
+class EBUTTDocumentBase:
+    message_type_mapping: ClassVar = {}
 
     def get_xml(self):
         raise NotImplementedError()

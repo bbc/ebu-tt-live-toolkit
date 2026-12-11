@@ -6,13 +6,13 @@ Feature: Compute fontSize on a single EBU-TT Live element
     Given an xml file "ebuttd_fontsize_convert.xml"
     And it has the following template variables
       | cell_resolution | style_attribute | extent |
-      | 32 15           | tts:fontSize    |        |
-    When it contains style S1 with <style_attribute> value <S1_value>
-    And it contains style S2 with <style_attribute> value <S2_value>
-    And it contains style S3 with <style_attribute> value <S3_value>
-    And it contains style S4 with <style_attribute> value <S4_value>
-    And it contains style S5 with <style_attribute> value <S5_value>
-    And it contains style S6 with <style_attribute> value <S6_value>
+      | 40 22           | tts:fontSize    |        |
+    When it contains style S1 with <tts:fontSize> value <S1_value>
+    And it contains style S2 with <tts:fontSize> value <S2_value>
+    And it contains style S3 with <tts:fontSize> value <S3_value>
+    And it contains style S4 with <tts:fontSize> value <S4_value>
+    And it contains style S5 with <tts:fontSize> value <S5_value>
+    And it contains style S6 with <tts:fontSize> value <S6_value>
     And the document is generated
     And the document is converted to EBUTTD with local time mapping "00:00:00"
     Then EBUTTD document is valid

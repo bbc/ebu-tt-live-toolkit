@@ -1,9 +1,14 @@
+import itertools
 from datetime import timedelta
 
 from ebu_tt_live.bindings import get_xml_parsing_context
-from ebu_tt_live.errors import LogicError, OutsideSegmentError, SemanticValidationError
+from ebu_tt_live.errors import (
+    LogicError,
+    OutsideSegmentError,
+    OverlappingActiveElementsError,
+    SemanticValidationError,
+)
 from ebu_tt_live.strings import ERR_SEMANTIC_VALIDATION_TIMING_TYPE
-import itertools
 
 
 class TimingValidationMixin:

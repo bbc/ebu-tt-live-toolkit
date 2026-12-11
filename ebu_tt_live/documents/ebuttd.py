@@ -2,6 +2,7 @@ import logging
 from xml.dom import minidom
 
 from ebu_tt_live import bindings
+from ebu_tt_live.documents.time_utils import TimelineUtilMixin
 
 from .base import SubtitleDocument
 

@@ -1,7 +1,6 @@
-from this import s
-import logging
 from unittest.mock import MagicMock, patch
 
+import pytest
 import twisted.internet.base
 from autobahn.twisted.websocket import WebSocketServerProtocol
 from twisted.internet import task

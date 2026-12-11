@@ -3,9 +3,17 @@ from datetime import timedelta
 from typing import ClassVar
 
 from pyxb import BIND
+from pyxb.utils.domutils import BindingDOMSupport
 from sortedcontainers import sortedlist, sortedset
 
 from ebu_tt_live import bindings
+from ebu_tt_live.bindings import (
+    CreateFromDocument,
+    load_types_for_document,
+    namespace_prefix_map,
+    p_type,
+    tt, Namespace,
+)
 from ebu_tt_live.bindings import _ebuttlm as ebuttlm
 from ebu_tt_live.bindings import _ebuttm as metadata
 from ebu_tt_live.clocks import get_clock_from_document
@@ -35,7 +43,7 @@ from ebu_tt_live.strings import (
     ERR_SEQUENCE_FROM_DOCUMENT,
 )
 
-from .base import CloningDocumentSequence, SubtitleDocument, TimeBase
+from .base import CloningDocumentSequence, EBUTTDocumentBase, SubtitleDocument, TimeBase
 from .ebutt3_segmentation import EBUTT3Segmenter
 from .ebutt3_splicer import EBUTT3Splicer
 
@@ -118,7 +126,9 @@ class TimelineUtilMixin:
 
     def add_to_timeline(self, element):
         """
-        The element gets added to the timeline so it would be easier to look up.
+        The element gets added to the timeline so it would be easier to look
+        up.
+
         :param element:
         :return:
         """
@@ -232,7 +242,7 @@ class EBUTTLiveMessage(EBUTT3ObjectBase):
 
 class EBUTTAuthorsGroupControlRequest(EBUTTLiveMessage):
 
-    message_type_id = 'authorsGroupControlRequest'
+    message_type_id: ClassVar = 'authorsGroupControlRequest'
 
     def __init__(
             self,
@@ -274,19 +284,19 @@ class EBUTTAuthorsGroupControlRequest(EBUTTLiveMessage):
             cls,
             binding,
             availability_time=None,
-            **kwargs):  # ty:ignore[invalid-method-override]
+            **kwargs):  # ty:ignore[incompatible-method-override]
         return cls(
             sequence_identifier=binding.sequenceIdentifier,
             sender=binding.header.sender,
             recipient=binding.header.recipient,
-            payload=binding.payload.orderedContent()[0].value  # anyType is 
+            payload=binding.payload.orderedContent()[0].value  # anyType is
             # considered complex type so orderedContent is needed
             # and indexing the first component.
         )
 
 
 # Register the class in the base class
-EBUTT3ObjectBase.message_type_mapping[
+EBUTTDocumentBase.message_type_mapping[
     EBUTTAuthorsGroupControlRequest.message_type_id] = \
         EBUTTAuthorsGroupControlRequest
 
@@ -294,7 +304,7 @@ EBUTT3ObjectBase.message_type_mapping[
 class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
     """
     This class wraps the binding object representation of the XML and provides
-    the features the applications in the specification require. 
+    the features the applications in the specification require.
     e.g: availability time.
     """
 
@@ -334,8 +344,10 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
             lang,
             clock_mode=None,
             availability_time=None,
-            authors_group_identifier=None):
+            authors_group_identifier=None,
+            active_area=None):
 
+        self.load_types_for_document()
         if not clock_mode and time_base is TimeBase.CLOCK:
             clock_mode = 'local'
         self._ebutt3_content = tt(
@@ -359,7 +371,11 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
         self.validate()
 
     @classmethod
-    def create_from_raw_binding(cls, binding, availability_time=None):
+    def create_from_raw_binding(
+            cls,
+            binding,
+            availability_time=None):  # ty: ignore[incompatible-method-override]
+        cls.load_types_for_document()
         instance = cls.__new__(cls)
         instance._ebutt3_content = binding
         if availability_time is not None:
@@ -369,6 +385,7 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
 
     @classmethod
     def create_from_xml(cls, xml, availability_time=None):
+        cls.load_types_for_document()
         instance = cls.create_from_raw_binding(
             binding=CreateFromDocument(
                 xml_text=xml
@@ -572,7 +589,7 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
     @implicit_ns.setter
     def implicit_ns(self, value):
         if not isinstance(value, bool):
-            raise ValueError()
+            raise TypeError()
         self._implicit_ns = value
 
     def validate(self):
@@ -611,8 +628,6 @@ class EBUTT3Document(TimelineUtilMixin, SubtitleDocument, EBUTTDocumentBase):
         else:
             self._computed_begin_time = availability_time
             self._computed_end_time = availability_time
-
-        return result
 
     def add_div(self, div):
         if not self._ebutt3_content:
@@ -1189,7 +1204,7 @@ class EBUTT3DocumentSequence(TimelineUtilMixin, CloningDocumentSequence):
                     end=doc_ending,
                     deconflict_ids=True)
                 document_segments.append(doc_segment)
-            except Exception as err:
+            except Exception as err:  # noqa: BLE001
                 log.error(
                     f'Error extracting document segment from '
                     f'{doc.sequence_identifier}__{doc.sequence_number}'

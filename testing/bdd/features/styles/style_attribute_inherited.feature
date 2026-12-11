@@ -38,8 +38,8 @@ Feature: Compute style attribute on a single EBU-TT Live element
     |           |          |                |          | tts:wrapOption       | span1   | wrap           |
 
 
-  Scenario: Circular style references should fail
-    Given an xml file <xml_file>
+  Scenario Outline: Circular style references should fail
+    Given an xml file "style_attribute_inherited.xml"
     When it contains style S1 with <style_attribute> value <S1_value>
     And it contains style S2 with <style_attribute> value <S2_value>
     And it contains style S3 with <style_attribute> value <S3_value>

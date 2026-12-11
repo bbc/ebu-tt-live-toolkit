@@ -80,10 +80,10 @@ def given_buffer_delay(delay_offset, test_context, gen_document, temp_dir):
 
 
 @given('the document is emitted')
-def given_document_emitted(test_context, tmpdir):
+def given_document_emitted(test_context, temp_dir):
 
     # read the availability time from the manifest file stored in initial/tmp
-    manifest_path = os.path.join(tmpdir, 'initial', 'manifest_delayTest.txt')
+    manifest_path = os.path.join(temp_dir, 'initial', 'manifest_delayTest.txt')
     avail_time = ''
 
     with open(manifest_path, 'r') as f:
@@ -93,7 +93,7 @@ def given_document_emitted(test_context, tmpdir):
     test_context['doc'].avail_time = avail_time
 
     # read the emission time from the manifest file stored in buffer/tmp
-    manifest_path = os.path.join(tmpdir, 'buffer', 'manifest_delayTest.txt')
+    manifest_path = os.path.join(temp_dir, 'buffer', 'manifest_delayTest.txt')
     emission_time = ''
 
     with open(manifest_path, 'r') as f:

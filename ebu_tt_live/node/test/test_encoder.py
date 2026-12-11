@@ -13,6 +13,7 @@ from ebu_tt_live.documents import (
 )
 from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
 from ebu_tt_live.node.encoder import EBUTTDEncoder
+from ebu_tt_live.project import name, version
 
 
 class TestEBUTTDEncoderSuccess(TestCase):

@@ -1,3 +1,4 @@
+from ebu_tt_live.documents.ebutt1 import EBUTT1Document
 import logging
 
 from ebu_tt_live.bindings import CreateFromDocument, tt_type
@@ -59,7 +60,7 @@ class XMLtoEBUTT1Adapter(IDocumentDataAdapter):
     """
     This converter converts the raw XML documents to the EBUTT1Document type.
     """
-    _expects = six.text_type
+    _expects = bytes
     _provides = EBUTT1Document
 
     def convert_data(self, data, availability_time=None, sequence_identifier=None, **kwargs):

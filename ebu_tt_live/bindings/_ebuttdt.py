@@ -4,6 +4,7 @@ from abc import abstractmethod
 from datetime import timedelta
 from typing import ClassVar
 
+import pyxb
 from pyxb.exceptions_ import SimpleTypeValueError
 
 from ebu_tt_live.errors import ExtentMissingError, TimeFormatOverflowError
@@ -172,11 +173,11 @@ def convert_cell_region_to_percentage(cells_in, cell_resolution):
         f'{round((float(cells_in.horizontal) / float(cell_resolution.horizontal)) * 100, 2)}% ' \
         f'{round((float(cells_in.vertical) / float(cell_resolution.vertical)) * 100, 2)}%'
 
+
 def convert_pixel_region_to_percentage(pixels_in, extent):
     return \
         f'{round((float(pixels_in.horizontal) / float(extent.horizontal)) * 100, 2)}% ' \
         f'{round((float(pixels_in.vertical) / float(extent.vertical)) * 100, 2)}%'
-
 
 
 class TwoDimSizingMixin:

@@ -1,5 +1,6 @@
 from .base import DocumentSequence, SubtitleDocument, TimeBase
 from .converters import EBUTT3EBUTTDConverter, ebutt3_to_ebuttd
+from .ebutt1 import EBUTT1Document
 from .ebutt3 import (
     EBUTT3Document,
     EBUTT3DocumentSequence,

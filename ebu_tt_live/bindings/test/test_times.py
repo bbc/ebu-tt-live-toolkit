@@ -65,8 +65,9 @@ class TestFullClockTimingType(TestCase):
                                    milliseconds=40),
         '111:22:33.004': timedelta(hours=111, minutes=22, seconds=33,
                                    milliseconds=4),
+        # the following case is deliberately truncated when parsed
         '111:22:33.0045': timedelta(hours=111, minutes=22, seconds=33,
-                                    milliseconds=4.5),  # deliberately truncated when parsed
+                                    milliseconds=4),
     }
 
     _type_class = ebuttdt.FullClockTimingType
@@ -95,8 +96,9 @@ class TestLimitedClockTimingType(TestCase):
                                   milliseconds=40),
         '11:22:33.004': timedelta(hours=11, minutes=22, seconds=33,
                                   milliseconds=4),
+        # the following case is deliberately truncated when parsed
         '11:22:33.0045': timedelta(hours=11, minutes=22, seconds=33,
-                                   milliseconds=4.5),  # deliberately truncated when parsed
+                                   milliseconds=4),
     }
 
     _type_class = ebuttdt.LimitedClockTimingType

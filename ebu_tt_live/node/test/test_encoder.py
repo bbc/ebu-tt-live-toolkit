@@ -1,15 +1,19 @@
-from ebu_tt_live.documents import EBUTT3Document, EBUTTDDocument, \
-    EBUTTAuthorsGroupControlRequest
-from ebu_tt_live.node.encoder import EBUTTDEncoder
-from ebu_tt_live.carriage.interface import IProducerCarriage
-from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
-from ebu_tt_live import bindings
-from ebu_tt_live.bindings import _ebuttm as metadata
-from ebu_tt_live.bindings import _ebuttdt as datatypes
 from datetime import timedelta
 from unittest import TestCase
-from mock import MagicMock
-from ebu_tt_live.project import description, name, version
+from unittest.mock import MagicMock
+
+from ebu_tt_live import bindings
+from ebu_tt_live.bindings import _ebuttdt as datatypes
+from ebu_tt_live.bindings import _ebuttm as metadata
+from ebu_tt_live.carriage.interface import IProducerCarriage
+from ebu_tt_live.documents import (
+    EBUTT3Document,
+    EBUTTAuthorsGroupControlRequest,
+    EBUTTDDocument,
+)
+from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
+from ebu_tt_live.node.encoder import EBUTTDEncoder
+from ebu_tt_live.project import name, version
 
 
 class TestEBUTTDEncoderSuccess(TestCase):
@@ -63,8 +67,8 @@ class TestEBUTTDEncoderSuccess(TestCase):
                         'Some example text...',
                         begin=datatypes.LimitedClockTimingType(
                             timedelta(hours=11, minutes=32, seconds=1)),
-                        end=datatypes.LimitedClockTimingType(timedelta(
-                            hours=11, minutes=32, seconds=2)),
+                        end=datatypes.LimitedClockTimingType(
+                            timedelta(hours=11, minutes=32, seconds=2)),
                         style=['style4'],
                         id='span1'
                     ),
@@ -131,7 +135,7 @@ class TestEBUTTDEncoderSuccess(TestCase):
             self.encoder.process_document(document=second_sequence)
 
         self.assertTrue(
-            'Rejecting new sequence identifier' in context.exception.args[0])
+            'Rejecting new sequence identifier' in context.exception.message)
 
     def test_basic_operation(self):
         doc = self._create_test_document()

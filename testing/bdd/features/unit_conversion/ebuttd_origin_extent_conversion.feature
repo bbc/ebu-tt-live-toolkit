@@ -3,12 +3,8 @@ Feature: EBU-TT-D origin and extent conversion
     On converting to EBU-TT-D, origin and extent values must be translated into percentages
     based on the cellResolution field on the tt element.
 
-    Examples:
-        | xml_file                     |
-        | style_element_references.xml |
-
     Scenario: convert values of tts:origin and tts:extent attributes on regions to percent units from cell units
-        Given an xml file <xml_file>
+        Given an xml file "style_element_references.xml"
         When the document has a cell resolution of "32 15"
         And it contains region "r1"
         And region "r1" has attribute "origin" set to "10c 10c"
@@ -22,7 +18,7 @@ Feature: EBU-TT-D origin and extent conversion
         And the ebu_tt_d document contains region "r1" with attribute "extent" set to "43.75% 26.67%"
 
     Scenario: convert values of tts:origin and tts:extent attributes on regions to percent units from pixel units
-        Given an xml file <xml_file>
+        Given an xml file "style_element_references.xml"
         When the document has an extent of "640px 480px"
         And it contains region "r1"
         And region "r1" has attribute "origin" set to "200px 360px"

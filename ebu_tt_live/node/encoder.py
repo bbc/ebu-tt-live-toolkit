@@ -1,9 +1,11 @@
-from datetime import timedelta
-from .base import AbstractCombinedNode
-from ebu_tt_live.clocks.media import MediaClock
-from ebu_tt_live.documents.converters import EBUTT3EBUTTDConverter
-from ebu_tt_live.documents import EBUTTDDocument, EBUTT3Document
 import logging
+from datetime import timedelta
+
+from ebu_tt_live.clocks.media import MediaClock
+from ebu_tt_live.documents import EBUTT3Document, EBUTTDDocument
+from ebu_tt_live.documents.converters import EBUTT3EBUTTDConverter
+
+from .base import AbstractCombinedNode
 
 log = logging.getLogger(__name__)
 
@@ -16,15 +18,16 @@ class EBUTTDEncoder(AbstractCombinedNode):
     _expects = EBUTT3Document
     _provides = EBUTTDDocument
 
-    def __init__(self,
-                 node_id,
-                 media_time_zero,
-                 default_ns=False,
-                 calculate_active_area=False,
-                 producer_carriage=None,
-                 consumer_carriage=None,
-                 **kwargs):
-        super(EBUTTDEncoder, self).__init__(
+    def __init__(
+            self,
+            node_id,
+            media_time_zero,
+            default_ns=False,
+            calculate_active_area=False,
+            producer_carriage=None,
+            consumer_carriage=None,
+            **kwargs):
+        super().__init__(
             producer_carriage=producer_carriage,
             consumer_carriage=consumer_carriage,
             node_id=node_id,

@@ -1,14 +1,13 @@
-
-from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
-from ebu_tt_live.bindings.converters.ebutt1_ebutt3 import EBUTT1EBUTT3Converter
-from ebu_tt_live.bindings.converters.timedelta_converter import \
-    FixedOffsetSMPTEtoTimedeltaConverter
-
-from ebu_tt_live.documents.ebuttd import EBUTTDDocument
-from ebu_tt_live.documents.ebutt1 import EBUTT1Document
-from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 import logging
 
+from ebu_tt_live.bindings.converters.ebutt1_ebutt3 import EBUTT1EBUTT3Converter
+from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
+from ebu_tt_live.bindings.converters.timedelta_converter import (
+    FixedOffsetSMPTEtoTimedeltaConverter,
+)
+from ebu_tt_live.documents.ebutt1 import EBUTT1Document
+from ebu_tt_live.documents.ebutt3 import EBUTT3Document
+from ebu_tt_live.documents.ebuttd import EBUTTDDocument
 
 log = logging.getLogger(__name__)
 
@@ -22,7 +21,7 @@ def ebutt3_to_ebuttd(ebutt3_in, media_clock):
     """
 
     converter = EBUTT3EBUTTDConverter(media_clock=media_clock)
-    # Here we need a thing that makes sure that the times in the input 
+    # Here we need a thing that makes sure that the times in the input
     # document do not depend on a body@dur attribute, and that they are
     # absolutised, so a body with no begin or end time but with a dur
     # gets fixed into a body with an end time, which gives the
@@ -35,7 +34,7 @@ def ebutt3_to_ebuttd(ebutt3_in, media_clock):
     return ebuttd_document
 
 
-def ebutt1_to_ebutt3(ebutt1_in, 
+def ebutt1_to_ebutt3(ebutt1_in,
                      sequence_id,
                      use_doc_id_as_seq_id,
                      smpte_start_of_programme=None):
@@ -46,15 +45,20 @@ def ebutt1_to_ebutt3(ebutt1_in,
     :py:class:`ebu_tt_live.node.ebutt1_ebutt3_producer.EBUTT1EBUTT3ProducerNode`
     so it probably makes sense to use one of those rather than this utility
     function.
-    
+
     :param EBUTT1Document ebutt1_in: The EBU-TT Part 1 document to convert
-    :param string sequence_id: The default sequence identifier to use for the output
-    :param Boolean use_doc_id_as_seq_id: Whether to use the ebuttm:documentIdentifier element value as the output sequence identifier, if it exists
-    :param string smpte_start_of_programme: SMPTE timecode for the start of programme, if known - if present, will override the ebuttm:documentStartOfProgramme metadata.
+    :param string sequence_id: The default sequence identifier to use for the
+           output
+    :param Boolean use_doc_id_as_seq_id: Whether to use the
+           ebuttm:documentIdentifier element value as the output sequence
+           identifier, if it exists
+    :param string smpte_start_of_programme: SMPTE timecode for the start of
+           programme, if known - if present, will override the
+           ebuttm:documentStartOfProgramme metadata.
     :return EBUTT3Document: The converted EBU-TT Part 3 document
     """
     converter = EBUTT1EBUTT3Converter(
-        sequence_id=sequence_id, 
+        sequence_id=sequence_id,
         use_doc_id_as_seq_id=use_doc_id_as_seq_id)
     doc_xml = ebutt1_in.get_xml()
     ebutt1_doc = EBUTT1Document.create_from_xml(doc_xml)

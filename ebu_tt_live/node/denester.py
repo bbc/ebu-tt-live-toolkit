@@ -1,12 +1,20 @@
-from .base import AbstractCombinedNode
-from ebu_tt_live.documents.ebutt3 import EBUTT3Document
-from ebu_tt_live.bindings import div_type, p_type, span_type, ebuttdt, \
-    style_type, styling
-from ebu_tt_live.bindings._ebuttm import divMetadata_type, pMetadata_type
-from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
 import logging
-from datetime import timedelta
 from collections import namedtuple
+from datetime import timedelta
+
+from ebu_tt_live.bindings import (
+    div_type,
+    ebuttdt,
+    p_type,
+    span_type,
+    style_type,
+    styling,
+)
+from ebu_tt_live.bindings._ebuttm import divMetadata_type, pMetadata_type
+from ebu_tt_live.documents.ebutt3 import EBUTT3Document
+from ebu_tt_live.errors import UnexpectedSequenceIdentifierError
+
+from .base import AbstractCombinedNode
 
 log = logging.getLogger(__name__)
 
@@ -36,7 +44,7 @@ class DenesterNode(AbstractCombinedNode):
                  sequence_identifier,
                  consumer_carriage=None,
                  producer_carriage=None):
-        super(DenesterNode, self).__init__(
+        super().__init__(
             node_id=node_id,
             producer_carriage=producer_carriage,
             consumer_carriage=consumer_carriage
@@ -63,10 +71,9 @@ class DenesterNode(AbstractCombinedNode):
                 self.producer_carriage.emit_data(data=document, **kwargs)
             else:
                 log.warning(
-                    'Ignoring duplicate document: {}__{}'.format(
-                        document.sequence_identifier,
-                        document.sequence_number
-                    )
+                    'Ignoring duplicate document: '
+                    f'{document.sequence_identifier}__'
+                    f'{document.sequence_number}'
                 )
         else:
             self.producer_carriage.emit_data(data=document, **kwargs)
@@ -309,7 +316,7 @@ class DenesterNode(AbstractCombinedNode):
                 this_end = \
                     syncbase + dataset[ELEMENT_TIMES_KEY][i].end.timedelta
 
-            if earliest_pushed_end is None and this_end is not None:
+            if earliest_pushed_end is None and this_end is not None:  # noqa: SIM114
                 earliest_pushed_end = this_end
             elif earliest_pushed_end is not None and this_end is not None \
                     and this_end < earliest_pushed_end:
@@ -324,14 +331,15 @@ class DenesterNode(AbstractCombinedNode):
     @staticmethod
     def recurse(div,
                 dataset,
-                merged_attr={
-                    "styles": [],
-                    "begin": None,
-                    "end": None,
-                    "lang": None,
-                    "region": None,
-                    "metadata": None
-                    }):
+                merged_attr=None):
+        if merged_attr is None:
+            merged_attr = {
+                "styles": [],
+                "begin": None,
+                "end": None,
+                "lang": None,
+                "region": None,
+                "metadata": None}
         merged_attr = DenesterNode.merge_attr(
             merged_attr, DenesterNode.div_attr(div))
         new_div_ordered_content = []
@@ -457,16 +465,17 @@ class DenesterNode(AbstractCombinedNode):
                 new_div_ordered_content.append(new_div)
             else:
                 # some foreign type we don't recognise
-                log.warn(
-                    '[denester] Dropping an unexpected element {}'.format(
-                        c.value))
+                log.warning(
+                    f'[denester] Dropping an unexpected element {c.value}')
 
         dataset[ELEMENT_TIMES_KEY].pop()
 
         return new_div_ordered_content
 
     @staticmethod
-    def recurse_span(span, dataset, span_styles=[]):
+    def recurse_span(span, dataset, span_styles=None):
+        if span_styles is None:
+            span_styles = []
         if span.style is not None:
             span_styles = span_styles+span.style
         # We're going to create a new ordered list of content for this span,
@@ -596,9 +605,7 @@ class DenesterNode(AbstractCombinedNode):
         font_size = None
 
         for style in styles:
-            if font_size is None:  # No existing font size
-                font_size = style.fontSize
-            elif isinstance(
+            if font_size is None or isinstance(
                 style.fontSize,
                 ebuttdt.percentageFontSizeType) is False \
                     and style.fontSize is not None:  # Font size is in c/px

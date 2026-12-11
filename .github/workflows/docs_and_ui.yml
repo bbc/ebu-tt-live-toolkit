@@ -20,15 +20,15 @@ jobs:
         if: ${{ 'refs/head/master' != env.REF_NAME }}
         run: |
           echo "This is NOT a push to master branch, not pushing to github-pages"
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Clean docs
         run: |
           if [ -d docs/build/ui ]; then rm -R docs/build/ui; fi
         shell: bash
       - name: Setup node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v7
         with:
-          node-version: '18.x'
+          node-version: '24.x'
       - name: Generate templates
         run: |
           npm install nunjucks
@@ -43,45 +43,21 @@ jobs:
           cp -R ebu_tt_live/ui/assets docs/build/ui/test/
         shell: bash
       - name: Setup graphviz
-        uses: ts-graphviz/setup-graphviz@v1
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v4
+        uses: ts-graphviz/setup-graphviz@v2
+      - name: Setup uv with appropriate python version
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
         with:
-          python-version: '3.11'
-          cache: 'pip'
-      #----------------------------------------------
-      #  -----  install & configure poetry  -----
-      #----------------------------------------------
-      - name: Install Poetry
-        uses: snok/install-poetry@v1
-        with:
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-          installer-parallel: true
-      #----------------------------------------------
-      #       load cached venv if cache exists
-      #----------------------------------------------
-      - name: Load cached venv
-        id: cached-poetry-dependencies
-        uses: actions/cache@v3
-        with:
-          path: .venv
-          key: venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/poetry.lock') }}
-      #----------------------------------------------
-      # install dependencies if cache does not exist
-      #----------------------------------------------
-      - name: Install dependencies
-        if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: |
-          poetry install --no-interaction
-        shell: bash
+          python-version: 3.14
       - name: Generate bindings
         run: |
-          poetry run pyxbgen --binding-root=. -m __init__ --schema-root=./ebu_tt_live/xsd/ -r -u ebutt_all.xsd --module-prefix=ebu_tt_live.bindings
+          uv run pyxbgen --binding-root=. -m __init__ --schema-root=./ebu_tt_live/xsd/ -r -u ebutt_all.xsd --module-prefix=ebu_tt_live.bindings
         shell: bash
+      - name: Build the project
+        run: |
+          uv build
       - name: Build the documentation
         run: |
-          poetry run sphinx-build docs/source docs/build
+          uv run sphinx-build -b html docs/source docs/build
       - name: Publish to GitHub Pages
         env:
           GITHUB_REF: ${{ github.ref }}

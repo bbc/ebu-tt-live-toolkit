@@ -2,12 +2,8 @@ Feature: EBU-TT lengthType validation
 
     If pixel units are used in style attributes on regions or styles but 'extent' has not been specified on the tt:tt element, the document is invalid.
 
-    Examples:
-        | xml_file                     |
-        | style_element_references.xml |
-
-    Scenario: throw an error and stop the processing if no pixel value for tts:extent is supplied on the tt:tt element but a region requires one
-        Given an xml file <xml_file>
+    Scenario Outline: throw an error and stop the processing if no pixel value for tts:extent is supplied on the tt:tt element but a region requires one
+        Given an xml file "style_element_references.xml"
         When the document does not specify an extent
         And it contains region "r1"
         And region "r1" has attribute <attribute> set to <value>
@@ -21,8 +17,8 @@ Feature: EBU-TT lengthType validation
             | padding      | 1px         |
 
 
-    Scenario: throw an error and stop the processing if no pixel value for tts:extent is supplied on the tt:tt element but a style requires one
-        Given an xml file <xml_file>
+    Scenario Outline: throw an error and stop the processing if no pixel value for tts:extent is supplied on the tt:tt element but a style requires one
+        Given an xml file "style_element_references.xml"
         When the document does not specify an extent
         And it contains style "s1"
         And style "s1" has attribute <attribute> set to <ebu_tt_live_value>

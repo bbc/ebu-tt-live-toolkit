@@ -1,12 +1,8 @@
 @timing @document @ebuttd_conversion
 Feature: Resolving timings on elements
 
-    Examples:
-      | xml_file                   |
-      | resolved_time_elements.xml |
-
-  Scenario: Timings present on both p and span elements resulting in span times
-    Given an xml file <xml_file>
+  Scenario Outline: Timings present on both p and span elements resulting in span times
+    Given an xml file "resolved_time_elements.xml"
     When  it has p begin time <p_begin>
     And   it has p end time <p_end>
     And   it has span1 begin time <span1_begin>
@@ -27,8 +23,8 @@ Feature: Resolving timings on elements
       | 00:00:10 | 00:00:15 |             | 00:00:04  | 00:00:10                  | 00:00:14                |
 
 
-  Scenario: Timings present on both p and span elements resulting in p times
-    Given an xml file <xml_file>
+  Scenario Outline: Timings present on both p and span elements resulting in p times
+    Given an xml file "resolved_time_elements.xml"
     When  it has p begin time <p_begin>
     And   it has p end time <p_end>
     And   it has span1 begin time <span1_begin>
@@ -48,8 +44,8 @@ Feature: Resolving timings on elements
       | 00:00:10 | 00:00:13 | 00:00:00    | 00:00:04  | None                      | None                    |
 
 
-  Scenario: Timings present on both p and nested span elements
-    Given an xml file <xml_file>
+  Scenario Outline: Timings present on both p and nested span elements
+    Given an xml file "resolved_time_elements.xml"
     When  it has p begin time <p_begin>
     And   it has p end time <p_end>
     And   it has span1 begin time <span1_begin>
@@ -75,8 +71,8 @@ Feature: Resolving timings on elements
       | 00:00:05 |          | 00:00:02    | 00:00:08  |                  | 00:00:06       | 00:00:07                  | 00:00:13                | 00:00:07                       | 00:00:13                     |
 
 
-  Scenario: Timings present on both p and consecutive span elements with an intervening br element
-    Given an xml file <xml_file>
+  Scenario Outline: Timings present on both p and consecutive span elements with an intervening br element
+    Given an xml file "resolved_time_elements.xml"
     When  it has p begin time <p_begin>
     And   it has p end time <p_end>
     And   it has span1 begin time <span1_begin>
@@ -108,8 +104,8 @@ Feature: Resolving timings on elements
       | 00:00:05 |          | 00:00:02    | 00:00:04  | True | 00:00:06    |           | 00:00:07                  | 00:00:09                | 00:00:05                  | None                    | 00:00:11                  | None                    |
 
 
-  Scenario: Timings specified on div, body and p shall be removed
-    Given an xml file <xml_file>
+  Scenario Outline: Timings specified on div, body and p shall be removed
+    Given an xml file "resolved_time_elements.xml"
     When  it has div begin time <div_begin>
     And   it has div end time <div_end>
     And   it has body begin time <body_begin>
@@ -129,15 +125,14 @@ Feature: Resolving timings on elements
     And   no timings present on div
     And   no timings present on body
 
-
     Examples:
       | body_begin | body_end | div_begin | div_end  | p_begin  | p_end    | span1_begin | span1_end | span1_resulted_begin_time | span1_resulted_end_time |
       | 00:01:30   |          | 00:00:01  | 00:00:20 | 00:00:02 | 00:00:13 | 00:00:05    | 00:00:07  | 00:01:38                  | 00:01:40                |
       | 00:01:00   |          | 00:00:02  | 00:00:24 | 00:00:01 | 00:00:12 | 00:00:01    | 00:00:04  | 00:01:04                  | 00:01:07                |
       | 00:01:00   | 00:01:40 | 00:00:02  |          |          |          | 00:00:08    | 00:00:20  | 00:01:10                  | 00:01:22                |
 
-  Scenario: Timings specified on div, body shall be removed
-    Given an xml file <xml_file>
+  Scenario Outline: Timings specified on div, body shall be removed
+    Given an xml file "resolved_time_elements.xml"
     When  it has div begin time <div_begin>
     And   it has div end time <div_end>
     And   it has body begin time <body_begin>

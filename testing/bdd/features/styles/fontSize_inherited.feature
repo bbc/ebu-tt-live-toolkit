@@ -5,22 +5,18 @@ Feature: Compute fontSize on a single EBU-TT Live element
   # not only inherits, in the case of percentage values it also cascades on computed fontSize
   # values defined in the parent elements of the element in question.
 
-  Examples:
-  | xml_file                      | elem_id | style_attribute |  
-  | style_attribute_inherited.xml | span1   | tts:fontSize    |  
-
   # Elements referencing styles with different fontSize attribute values
   # Inheritence: region (S1) > div (S2) > p (S3) > span (S4)
-  Scenario: Font size inheritance 
-    Given an xml file <xml_file>
+  Scenario Outline: Font size inheritance 
+    Given an xml file "style_attribute_inherited.xml"
     When it has a cell resolution of <cell_resolution>
     And it has extent of <extent>
-    And it contains style S1 with <style_attribute> value <S1_value>
-    And it contains style S2 with <style_attribute> value <S2_value>
-    And it contains style S3 with <style_attribute> value <S3_value>
-    And it contains style S4 with <style_attribute> value <S4_value>
+    And it contains style S1 with <tts:fontSize> value <S1_value>
+    And it contains style S2 with <tts:fontSize> value <S2_value>
+    And it contains style S3 with <tts:fontSize> value <S3_value>
+    And it contains style S4 with <tts:fontSize> value <S4_value>
     And the document is generated
-    Then the computed <style_attribute> in <elem_id> is <computed_value>
+    Then the computed <tts:fontSize> in <span1> is <computed_value>
 
     Examples:
     | extent      | cell_resolution | S1_value | S2_value | S3_value | S4_value  | computed_value |

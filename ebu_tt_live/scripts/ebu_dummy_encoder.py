@@ -105,8 +105,6 @@ def main():
 
     document.validate()
 
-    print(
-        document.get_xml()
-    )
+    print(document.get_xml().decode('utf-8'))
 
     log.info('XML output printed')

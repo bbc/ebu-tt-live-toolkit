@@ -297,11 +297,11 @@ def gen_second_document_fixture(
 @then('EBUTTD document is valid')
 def then_ebuttd_document_valid(test_context):
     ebuttd_document = test_context['ebuttd_document']
-    print('EBU-TT-D document before validation:')
-    print(ebuttd_document.get_xml().decode('utf-8'))
+    # print('EBU-TT-D document before validation:')
+    # print(ebuttd_document.get_xml().decode('utf-8'))
     ebuttd_document.validate()
-    print('valid EBU-TT-D document:')
-    print(ebuttd_document.get_xml().decode('utf-8'))
+    # print('valid EBU-TT-D document:')
+    # print(ebuttd_document.get_xml().decode('utf-8'))
     assert isinstance(ebuttd_document, EBUTTDDocument)
 
 
@@ -351,6 +351,7 @@ def when_converter_set_to_use_fixed_offset_smpte_converter(test_context):
         print(
             'tried making a FixedOffsetSMPTEConvverter but document timebase '
             'was not SMPTE')
+        assert(False)
 
 
 @when(**legacy_name(name='the document\'s timeBase is set to <timebase>'))

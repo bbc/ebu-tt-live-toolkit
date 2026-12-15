@@ -1,18 +1,18 @@
-from starlette.staticfiles import PathLike
 import logging
 import os
 import time
 from datetime import timedelta
+from os import PathLike
 
 from ebu_tt_live.clocks import get_clock
 from ebu_tt_live.errors import EndOfData
 from ebu_tt_live.strings import (
-        CFG_FILENAME_PATTERN,
-        CFG_MANIFEST_FILENAME_PATTERN,
-        CFG_MANIFEST_LINE_PATTERN,
-        CFG_MESSAGE_PATTERN,
-        FS_DEFAULT_CLOCK_USED,
-        FS_MISSING_AVAILABILITY,
+    CFG_FILENAME_PATTERN,
+    CFG_MANIFEST_FILENAME_PATTERN,
+    CFG_MANIFEST_LINE_PATTERN,
+    CFG_MESSAGE_PATTERN,
+    FS_DEFAULT_CLOCK_USED,
+    FS_MISSING_AVAILABILITY,
 )
 from ebu_tt_live.utils import RotatingFileBuffer
 

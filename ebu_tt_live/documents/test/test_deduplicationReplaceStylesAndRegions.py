@@ -169,5 +169,3 @@ class TestReplaceStylesAndRegions(TestCase):
         cdoc.proceed()
 
         document.validate()
-
-        # print(document.get_xml().decode('utf-8'))

@@ -1,0 +1,763 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ebu_tt_live.scripts.imsc_hrm_validator &mdash; EBU-TT-Live Toolkit v3.1.0  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            EBU-TT-Live Toolkit v3.1.0
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview.html">Overview of the EBU-TT live toolkit.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html#processing-nodes">Processing Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../nodes_and_carriage_mechanisms.html#carriage-mechanisms">Carriage mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../filesystem_carriage_mechanism.html">Filesystem Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../websocket_carriage_mechanism.html">WebSocket Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../direct_carriage_mechanism.html">Direct Carriage Mechanism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../scripts_and_their_functions.html">Scripts and their functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#the-ebu-run-script">The ebu-run script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#simple-producer">Simple Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#simple-consumer">Simple consumer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#user-input-producer">User Input Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#distributor">Distributor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#handover-manager">Handover Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#buffer-delay-node">Buffer Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#deduplicator-node">DeDuplicator Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#denester-node">Denester Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#resequencer-node">Resequencer Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#retiming-delay-node">Retiming Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#ebu-tt-1-producer">EBU-TT-1 Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#ebu-tt-d-encoder">EBU-TT-D Encoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#element-remover">Element Remover</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../scripts_and_their_functions.html#validator">Validator</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../configurator.html#the-configuration-file-structure">The configuration file structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../validation.html">Document and sequence validation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html">Validation framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html#ebu-tt-part-1-ebu-tt-part-3-and-ebu-tt-d-constraints">EBU-TT Part 1, EBU-TT Part 3 and EBU-TT-D constraints</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../validation_framework.html#ebu-tt-part-1-and-ebu-tt-part-3">EBU-TT Part 1 and EBU-TT Part 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../validation_framework.html#ebu-tt-part-3-and-ebu-tt-d">EBU-TT Part 3 and EBU-TT-D</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html#semantic-parser-patch">Semantic parser patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../validation_framework.html#validation-outside-document-objects">Validation outside document objects</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../validation_framework.html#imsc-hrm-validation">IMSC-HRM validation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../user_input_producer.html">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../user_input_producer.html#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../user_input_producer.html#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../timing_resolution.html">Timing resolution and consumer logic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../timing_resolution.html#document-timings">Document Timings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../timing_resolution.html#sequence-timings">Sequence Timings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../denesting.html">Denesting of EBU-TT-Live documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../denesting.html#merging-metadata">Merging metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../denesting.html#implementation-details">Implementation details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../denesting.html#removing-elements-from-their-parent-in-pyxb">Removing elements from their parent in pyxb</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../conversion_from_ebutt.html">Conversion of EBU-TT Part 1 documents to EBU-TT Live documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../conversion_from_ebutt.html#the-problem">The problem</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../conversion_to_ebuttd.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../conversion_to_ebuttd.html#the-problem">The problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../conversion_to_ebuttd.html#percentages-and-the-em-square">Percentages and the EM square</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../conversion_to_ebuttd.html#the-solution">The solution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ebu_tt_live.html">Source code reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#layout-of-the-source-files">Layout of the source files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.bindings.html">bindings Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttdt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttdt</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebutts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebutts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._tts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_tts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ittp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ittp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._itts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_itts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#module-ebu_tt_live.bindings.pyxb_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyxb_utils</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.bindings.html#subpackages">Subpackages</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.carriage.html">carriage Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.filesystem"><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.clocks.html">clocks Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.local"><code class="xref py py-mod docutils literal notranslate"><span class="pre">local</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">media</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.config.html">config Package - Component configurators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.backend"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backend</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.carriage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">carriage</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.adapters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">adapters</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.clocks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clocks</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.config.html#module-ebu_tt_live.config.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.documents.html">documents Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">documents</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_segmentation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_segmentation</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_splicer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_splicer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">document_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt1</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebuttd</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.examples.html">examples Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.examples.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">examples</span></code> Package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.node.html">node Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.ebutt1_ebutt3_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt1_ebutt3_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.delay"><code class="xref py py-mod docutils literal notranslate"><span class="pre">delay</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.distributing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distributing</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.handover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">handover</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.deduplicator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">deduplicator</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.denester"><code class="xref py py-mod docutils literal notranslate"><span class="pre">denester</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.node.html#module-ebu_tt_live.node.element_remover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">element_remover</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.scripts.html">scripts Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_run"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_run</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_dummy_encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_dummy_encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_interactive_shell"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_interactive_shell</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_user_input_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_user_input_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.scripts.html#imsc-hrm-validator-module"><code class="xref py py-mod docutils literal notranslate"><span class="pre">imsc_hrm_validator</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.twisted.html">twisted Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.errors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">errors</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ComponentCompatError"><code class="docutils literal notranslate"><span class="pre">ComponentCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ConfigurationError"><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DataCompatError"><code class="docutils literal notranslate"><span class="pre">DataCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DiscardElement"><code class="docutils literal notranslate"><span class="pre">DiscardElement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DocumentDiscardedError"><code class="docutils literal notranslate"><span class="pre">DocumentDiscardedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.DocumentNotLoadedError"><code class="docutils literal notranslate"><span class="pre">DocumentNotLoadedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.EndOfData"><code class="docutils literal notranslate"><span class="pre">EndOfData</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.ExtentMissingError"><code class="docutils literal notranslate"><span class="pre">ExtentMissingError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.IncompatibleSequenceError"><code class="docutils literal notranslate"><span class="pre">IncompatibleSequenceError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.InvalidRegionExtentType"><code class="docutils literal notranslate"><span class="pre">InvalidRegionExtentType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.InvalidRegionOriginType"><code class="docutils literal notranslate"><span class="pre">InvalidRegionOriginType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.LogicError"><code class="docutils literal notranslate"><span class="pre">LogicError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.OutsideSegmentError"><code class="docutils literal notranslate"><span class="pre">OutsideSegmentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.OverlappingActiveElementsError"><code class="docutils literal notranslate"><span class="pre">OverlappingActiveElementsError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.RegionExtendingOutsideDocumentError"><code class="docutils literal notranslate"><span class="pre">RegionExtendingOutsideDocumentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SemanticValidationError"><code class="docutils literal notranslate"><span class="pre">SemanticValidationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SequenceNumberCollisionError"><code class="docutils literal notranslate"><span class="pre">SequenceNumberCollisionError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.SequenceOverridden"><code class="docutils literal notranslate"><span class="pre">SequenceOverridden</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.StopBranchIteration"><code class="docutils literal notranslate"><span class="pre">StopBranchIteration</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError"><code class="docutils literal notranslate"><span class="pre">TimeFormatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.TimeFormatOverflowError"><code class="docutils literal notranslate"><span class="pre">TimeFormatOverflowError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.TimeNegativeError"><code class="docutils literal notranslate"><span class="pre">TimeNegativeError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedAuthorsGroupError"><code class="docutils literal notranslate"><span class="pre">UnexpectedAuthorsGroupError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError.message"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.errors.XMLParsingFailed"><code class="docutils literal notranslate"><span class="pre">XMLParsingFailed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ebu_tt_live.html#module-ebu_tt_live.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember.validate"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AnyType"><code class="docutils literal notranslate"><span class="pre">AnyType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.AutoRegisteringABCMeta"><code class="docutils literal notranslate"><span class="pre">AutoRegisteringABCMeta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.ComparableMixin"><code class="docutils literal notranslate"><span class="pre">ComparableMixin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback.append"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback.append()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.append"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.delete_file"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.delete_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBufferStopped"><code class="docutils literal notranslate"><span class="pre">RotatingFileBufferStopped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread"><code class="docutils literal notranslate"><span class="pre">StoppableThread</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stop"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stopped"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stopped()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.tokenize_english_document"><code class="docutils literal notranslate"><span class="pre">tokenize_english_document()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ebu_tt_live.html#ebu_tt_live.utils.validate_types_only"><code class="docutils literal notranslate"><span class="pre">validate_types_only()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">EBU-TT-Live Toolkit v3.1.0</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">ebu_tt_live.scripts.imsc_hrm_validator</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for ebu_tt_live.scripts.imsc_hrm_validator</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedtuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.documents</span><span class="w"> </span><span class="kn">import</span> <span class="n">EBUTTDDocument</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">d_p_type</span><span class="p">,</span> <span class="n">d_span_type</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ebu_tt_live.bindings._ebuttdt</span><span class="w"> </span><span class="kn">import</span> <span class="n">CellFontSizeType</span><span class="p">,</span> <span class="n">PercentageOriginType</span><span class="p">,</span> <span class="n">PercentageExtentType</span><span class="p">,</span> <span class="n">rgbHexColorType</span><span class="p">,</span> <span class="n">rgbaHexColorType</span><span class="p">,</span> <span class="n">namedColorType</span><span class="p">,</span> <span class="n">named_color_to_rgba</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyxb.binding.basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">NonElementContent</span><span class="p">,</span> <span class="n">ElementContent</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ebu_tt_live.uax24</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">uax24</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">&#39;imsc_hrm_validator&#39;</span><span class="p">)</span>
+<span class="n">log</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
+
+<span class="n">glyphStyles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;color&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;fontFamily&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;fontSize&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;fontStyle&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;fontWeight&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;textDecoration&#39;</span><span class="p">,</span>
+    <span class="c1"># &#39;textOutline&#39;,  # textOutline is not permitted in EBU-TT-D</span>
+    <span class="c1"># &#39;textShadow&#39;,   # textShadow is not permitted in EBU-TT_D</span>
+<span class="p">]</span>
+
+<span class="n">glyph_tuple_fieldnames</span> <span class="o">=</span> <span class="n">glyphStyles</span><span class="p">[:]</span>  <span class="c1"># copy not reference</span>
+<span class="n">glyph_tuple_fieldnames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;characterCode&#39;</span><span class="p">)</span>
+<span class="n">glyph</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s1">&#39;glyph&#39;</span><span class="p">,</span> <span class="n">glyph_tuple_fieldnames</span><span class="p">)</span>  <span class="c1"># Tuple to represent a Glyph</span>
+
+
+<span class="n">GCpy12_chars</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Latin_list</span> <span class="o">+</span> 
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Greek_list</span> <span class="o">+</span> 
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Cyrillic_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Hebrew_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Common_list</span><span class="p">)</span>
+
+<span class="n">Ren0_6_chars</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Han_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Katakana_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Hiragana_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Bopomofo_list</span> <span class="o">+</span>
+    <span class="n">uax24</span><span class="o">.</span><span class="n">Hangul_list</span>
+<span class="p">)</span>
+
+<div class="viewcode-block" id="imscHrmValidator">
+<a class="viewcode-back" href="../../../ebu_tt_live.scripts.html#ebu_tt_live.scripts.imsc_hrm_validator.imscHrmValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">imscHrmValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Class for validating an EBU-TT-D document against the IMSC-HRM.</span>
+
+<span class="sd">    IMSC-HRM is specified at https://www.w3.org/TR/imsc-hrm/ .</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># IMSC HRM constants</span>
+    <span class="n">_ipd</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">_BDraw</span> <span class="o">=</span> <span class="mi">12</span>
+
+    <span class="c1"># Things we need</span>
+    <span class="n">_glyphCache</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># Array of glyphs</span>
+    <span class="n">_doc</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_p_to_parent_div_with_background_color</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># _any_region_has_background_color_and_show_background_always = False</span>
+    <span class="n">_region_ids_with_always_background</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_cell_height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">15</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getIsdTimes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the set of ISD times.&quot;&quot;&quot;</span>
+        <span class="n">include_extra_times</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_region_ids_with_always_background</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># in EBU-TT-D region elements cannot have begin or end times,</span>
+            <span class="c1"># so if they have an opaque background colour and</span>
+            <span class="c1"># showBackground=&quot;always&quot; (the default) then there must</span>
+            <span class="c1"># be an ISD beginning at time zero, but the document&#39;s</span>
+            <span class="c1"># timeline may exclude it: force it to be present.</span>
+            <span class="n">include_extra_times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+        <span class="n">isd_times</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">([</span><span class="o">*</span><span class="n">include_extra_times</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">when</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">timeline</span><span class="p">]]))</span>
+        <span class="k">return</span> <span class="n">isd_times</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getIsd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">isd_begin_time</span><span class="p">,</span> <span class="n">isd_end_time</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the elements in the ISD for a particular time&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">lookup_range_on_timeline</span><span class="p">(</span><span class="n">isd_begin_time</span><span class="p">,</span> <span class="n">isd_end_time</span> <span class="k">if</span> <span class="n">isd_end_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_isEmptyISD</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">isd</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Determine if the ISD is empty or renders some text.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_region_ids_with_always_background</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="n">empty</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">isd</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">orderedContent</span><span class="p">():</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">value</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">NonElementContent</span><span class="p">):</span>
+                    <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_validated_region</span>
+                    <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_inherited_region</span>
+                    <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">continue</span>  <span class="c1"># prune content with no associated region</span>
+                    <span class="n">empty</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">d_span_type</span><span class="p">):</span>
+                    <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_validated_region</span>
+                    <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_inherited_region</span>
+                    <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">continue</span>  <span class="c1"># prune content with no associated region</span>
+
+                    <span class="k">for</span> <span class="n">sc</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">orderedContent</span><span class="p">():</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sc</span><span class="p">,</span> <span class="n">NonElementContent</span><span class="p">):</span>
+                            <span class="n">empty</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sc</span><span class="o">.</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">empty</span><span class="p">:</span>
+                            <span class="k">break</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">empty</span><span class="p">:</span>
+                <span class="k">break</span>
+
+        <span class="k">return</span> <span class="n">empty</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_hasBackgroundColor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">rv</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="n">backgroundColor</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">computed_style</span><span class="o">.</span><span class="n">backgroundColor</span>
+        <span class="k">if</span> <span class="n">backgroundColor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">,</span> <span class="n">namedColorType</span><span class="p">):</span>
+                <span class="n">backgroundColor</span> <span class="o">=</span> <span class="n">rgbaHexColorType</span><span class="p">(</span><span class="n">named_color_to_rgba</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">))</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">,</span> <span class="n">rgbaHexColorType</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">)</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span>
+                <span class="n">opacity</span> <span class="o">=</span> <span class="n">backgroundColor</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
+                <span class="n">rv</span> <span class="o">=</span> <span class="p">(</span><span class="n">opacity</span> <span class="o">!=</span> <span class="s1">&#39;00&#39;</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">,</span> <span class="n">rgbHexColorType</span><span class="p">):</span>
+                <span class="n">rv</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;backgroundColor </span><span class="si">{}</span><span class="s1"> has opacity </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">backgroundColor</span><span class="p">,</span> <span class="n">rv</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">rv</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_preprocess_regions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check if any region has an opaque backgroundColor and showBackground set to always.</span>
+
+<span class="sd">        If this is the case, then no ISD is ever empty, because every ISD has to paint that</span>
+<span class="sd">        region&#39;s background.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># self._any_region_has_background_color_and_show_background_always = False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_region_ids_with_always_background</span>  <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">region</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">head</span><span class="o">.</span><span class="n">layout</span><span class="o">.</span><span class="n">region</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">region</span><span class="p">)</span> <span class="ow">and</span> \
+               <span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">showBackground</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">region</span><span class="o">.</span><span class="n">showBackground</span><span class="o">==</span><span class="s2">&quot;always&quot;</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_any_region_has_background_color_and_show_background_always</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                    <span class="s1">&#39;Found region </span><span class="si">{}</span><span class="s1"> with opaque backgroundColor and showBackground=&quot;always&quot;&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                        <span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_region_ids_with_always_background</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_preprocess_divs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;For all divs with an opaque backgroundColor, record their p children</span>
+<span class="sd">        </span>
+<span class="sd">        This is so we can count divs in NGP: the timeline only gives us p elements.&quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_p_to_parent_div_with_background_color</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">div</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">div</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">div</span><span class="p">)):</span>
+                <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">div</span><span class="o">.</span><span class="n">p</span><span class="p">:</span>
+                    <span class="c1"># div elements might not have an id, so we need to map to the object</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_p_to_parent_div_with_background_color</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">div</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_drawingAreaS</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">isd</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the drawing area of the active regions in the ISD.</span>
+
+<span class="sd">        We need to sum the product of region area and total number of elements</span>
+<span class="sd">        in the tree rooted at each region including body, div, p and span that</span>
+<span class="sd">        have a tts:backgroundColor whose opacity is not zero.</span>
+
+<span class="sd">        A feature of EBU-TT-D is that divs cannot contain divs and spans cannot</span>
+<span class="sd">        contain spans, so we can check the body&#39;s style once, for each region,</span>
+<span class="sd">        and need to traverse up to the div parent of each p to count the unique</span>
+<span class="sd">        divs too. We can ignore character content children because by definition</span>
+<span class="sd">        they cannot set the backgroundColor attribute,</span>
+<span class="sd">        whose default has opacity 0.&quot;&quot;&quot;</span>
+
+        <span class="n">region_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="n">region_to_element_count</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">region_to_div_map</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># will map all the divs selected into each region</span>
+        <span class="n">body_has_background_color</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">body</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">body</span><span class="p">):</span>
+            <span class="n">body_has_background_color</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;body has background color&#39;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">region_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_region_ids_with_always_background</span><span class="p">:</span>
+            <span class="n">region_set</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_doc</span><span class="o">.</span><span class="n">get_element_by_id</span><span class="p">(</span><span class="n">region_id</span><span class="p">))</span>
+            <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region_id</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">body_has_background_color</span>
+            <span class="n">region_to_div_map</span><span class="p">[</span><span class="n">region_id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">isd</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">d_p_type</span><span class="p">):</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;processing p id </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+                <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_validated_region</span>
+                <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">region</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">_inherited_region</span>
+                <span class="k">if</span> <span class="n">region</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="c1"># It&#39;s possible to have a p with no associated region.</span>
+                    <span class="c1"># If this happens, then skip it as though it were pruned.</span>
+                    <span class="k">continue</span>
+                <span class="n">region_set</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">region</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">region</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">region_to_element_count</span><span class="p">:</span>
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;adding new region id </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+                    <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">body_has_background_color</span>
+                    <span class="n">region_to_div_map</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">region</span><span class="p">):</span>
+                        <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;region has a background color&#39;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+                    <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;p has a background color&#39;</span><span class="p">)</span>
+                <span class="c1"># Make sure we count the div for this region if it has a backgroundColor</span>
+                <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_p_to_parent_div_with_background_color</span><span class="p">:</span>
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;this p is in a div with a background color&#39;</span><span class="p">)</span>
+                    <span class="n">region_to_div_map</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_p_to_parent_div_with_background_color</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">])</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;processing </span><span class="si">{}</span><span class="s1"> span children of p id </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">span</span><span class="p">),</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">span_child</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">span</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hasBackgroundColor</span><span class="p">(</span><span class="n">span_child</span><span class="p">):</span>
+                        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;span has background color&#39;</span><span class="p">)</span>
+                        <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;span with no background color&#39;</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">rid</span> <span class="ow">in</span> <span class="n">region_to_element_count</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">rid</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">region_to_div_map</span><span class="p">[</span><span class="n">rid</span><span class="p">])</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">region_to_element_count</span><span class="p">)</span>
+
+        <span class="n">PAINT</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">region</span> <span class="ow">in</span> <span class="n">region_set</span><span class="p">:</span>
+            <span class="n">extent</span> <span class="o">=</span> <span class="n">PercentageExtentType</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">extent</span><span class="p">)</span>
+
+            <span class="n">NSIZE</span> <span class="o">=</span> <span class="n">extent</span><span class="o">.</span><span class="n">horizontal</span><span class="o">/</span><span class="mi">100</span> <span class="o">*</span> <span class="n">extent</span><span class="o">.</span><span class="n">vertical</span><span class="o">/</span><span class="mi">100</span>
+            <span class="n">PAINT</span> <span class="o">+=</span> <span class="n">NSIZE</span> <span class="o">*</span> <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Region </span><span class="si">{}</span><span class="s1"> has NSIZE = </span><span class="si">{}</span><span class="s1"> and NBG = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                <span class="n">NSIZE</span><span class="p">,</span>
+                <span class="n">region_to_element_count</span><span class="p">[</span><span class="n">region</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+            <span class="p">))</span>
+
+        <span class="n">S</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">PAINT</span>  <span class="c1"># CLEAR = 1</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;S = </span><span class="si">{}</span><span class="s1">, PAINT = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">PAINT</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">S</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_getGlyphStyles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot; Get the set of glyph styles from the provided element.&quot;&quot;&quot;</span>
+
+        <span class="n">rv</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">glyphStyles</span><span class="p">)</span>
+        <span class="n">cs</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">computed_style</span>
+        <span class="k">for</span> <span class="n">style_attr</span> <span class="ow">in</span> <span class="n">glyphStyles</span><span class="p">:</span>
+            <span class="n">rv</span><span class="p">[</span><span class="n">style_attr</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span> <span class="n">style_attr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">rv</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calc_NRGA</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fontSize</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">fontSize</span><span class="p">,</span> <span class="n">CellFontSizeType</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">fontSize</span><span class="o">.</span><span class="n">vertical</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cell_height</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">&#39;unexpected fontSize </span><span class="si">{}</span><span class="s1"> of type </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">fontSize</span><span class="p">,</span>
+                <span class="nb">type</span><span class="p">(</span><span class="n">fontSize</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+            <span class="nb">breakpoint</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="mi">100</span>  <span class="c1"># silly big number</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_GCpy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">char</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;char </span><span class="si">{}</span><span class="s1"> is </span><span class="si">{}</span><span class="s1">in GCpy12_chars&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">char</span><span class="p">,</span>
+            <span class="s1">&#39;&#39;</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">GCpy12_chars</span> <span class="k">else</span> <span class="s1">&#39;not &#39;</span>
+        <span class="p">))</span>
+        <span class="k">return</span> <span class="mi">12</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">GCpy12_chars</span> <span class="k">else</span> <span class="mi">3</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_Ren</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">char</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;char </span><span class="si">{}</span><span class="s1"> is </span><span class="si">{}</span><span class="s1">in Ren0_6_chars&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">char</span><span class="p">,</span>
+            <span class="s1">&#39;&#39;</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">Ren0_6_chars</span> <span class="k">else</span> <span class="s1">&#39;not &#39;</span>
+        <span class="p">))</span>
+        <span class="k">return</span> <span class="mf">0.6</span> <span class="k">if</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">Ren0_6_chars</span> <span class="k">else</span> <span class="mf">1.2</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_checkGlyphCacheSize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute sum of NRGA over all glyphs and check it is not largher than NGBS&quot;&quot;&quot;</span>
+        <span class="n">NGBS</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">NRGA_SUM</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphCache</span><span class="p">:</span>
+            <span class="n">NRGA_SUM</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_NRGA</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">fontSize</span><span class="p">)</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Glyph cache size check: NRGA_SUM = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">NRGA_SUM</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="p">(</span><span class="n">NRGA_SUM</span> <span class="o">&lt;=</span> <span class="n">NGBS</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_textDuration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">isd</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the painting duration for the text in the ISD.</span>
+<span class="sd">        </span>
+<span class="sd">        We will assume that the glyph cache is in a good state to start.&quot;&quot;&quot;</span>
+        <span class="n">this_text</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">this_style</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">glyphStyles</span><span class="p">)</span>
+        <span class="n">DURT</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">next_glyph_cache</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Calculating textDuration for isd&#39;</span><span class="p">)</span>
+
+        <span class="c1"># breakpoint()</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">isd</span><span class="p">:</span>
+            <span class="c1"># should be a p</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">d_p_type</span><span class="p">):</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Processing p id=</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">id</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">poci</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">orderedContent</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">poci</span><span class="p">,</span> <span class="n">NonElementContent</span><span class="p">):</span>
+                        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;processing character content child of p&#39;</span><span class="p">)</span>
+                        <span class="n">this_text</span> <span class="o">=</span> <span class="n">poci</span><span class="o">.</span><span class="n">value</span>
+                        <span class="n">this_style</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getGlyphStyles</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">poci</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">d_span_type</span><span class="p">):</span>
+                        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;processing a span&#39;</span><span class="p">)</span>
+                        <span class="n">this_style</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getGlyphStyles</span><span class="p">(</span><span class="n">poci</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+                        <span class="n">this_text</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+                        <span class="k">for</span> <span class="n">soci</span> <span class="ow">in</span> <span class="n">poci</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">orderedContent</span><span class="p">():</span>
+                            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">soci</span><span class="p">,</span> <span class="n">NonElementContent</span><span class="p">):</span>
+                                <span class="n">this_text</span> <span class="o">+=</span> <span class="n">soci</span><span class="o">.</span><span class="n">value</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">continue</span>
+
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;this_text: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">this_text</span><span class="p">))</span>
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;this_style: </span><span class="si">{}</span><span class="s1"> &#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">this_style</span><span class="p">))</span>
+                    <span class="n">this_NRGA</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_NRGA</span><span class="p">(</span><span class="n">this_style</span><span class="p">[</span><span class="s1">&#39;fontSize&#39;</span><span class="p">])</span>
+                    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;this_NRGA = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">this_NRGA</span><span class="p">))</span>
+                    <span class="c1"># iterate through text and style processing glyphs</span>
+                    <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">this_text</span><span class="p">:</span>
+                        <span class="n">charCode</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+                        <span class="c1"># there must be a better way to make our glyph tuple</span>
+                        <span class="c1"># than the next 3 lines, but I haven&#39;t found it.</span>
+                        <span class="n">tsc</span> <span class="o">=</span> <span class="n">this_style</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                        <span class="n">tsc</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">&#39;characterCode&#39;</span><span class="p">:</span> <span class="n">charCode</span><span class="p">})</span>
+                        <span class="n">this_glyph</span> <span class="o">=</span> <span class="n">glyph</span><span class="p">(</span><span class="o">**</span><span class="n">tsc</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">this_glyph</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphCache</span><span class="p">:</span>
+                            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;glyph for </span><span class="si">{}</span><span class="s1"> (</span><span class="si">{}</span><span class="s1">) is in the glyph cache&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">charCode</span><span class="p">))</span>
+                            <span class="n">DURT</span> <span class="o">+=</span> <span class="n">this_NRGA</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_GCpy</span><span class="p">(</span><span class="n">charCode</span><span class="p">)</span>
+                            <span class="n">next_glyph_cache</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">this_glyph</span><span class="p">)</span>
+                        <span class="k">elif</span> <span class="n">this_glyph</span> <span class="ow">in</span> <span class="n">next_glyph_cache</span><span class="p">:</span>
+                            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;glyph for </span><span class="si">{}</span><span class="s1"> (</span><span class="si">{}</span><span class="s1">) already rendered in this ISD&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">charCode</span><span class="p">))</span>
+                            <span class="n">DURT</span> <span class="o">+=</span> <span class="n">this_NRGA</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_GCpy</span><span class="p">(</span><span class="n">charCode</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;rendering glyph for </span><span class="si">{}</span><span class="s1"> (</span><span class="si">{}</span><span class="s1">)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">charCode</span><span class="p">))</span>
+                            <span class="n">DURT</span> <span class="o">+=</span> <span class="n">this_NRGA</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_Ren</span><span class="p">(</span><span class="n">charCode</span><span class="p">)</span>
+                            <span class="n">next_glyph_cache</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">this_glyph</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>  <span class="c1"># not a p</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Found non p element type </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_glyphCache</span> <span class="o">=</span> <span class="n">next_glyph_cache</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Returning DURT = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DURT</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">DURT</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_paintingDuration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">isd</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the total painting duration for the ISD.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawingAreaS</span><span class="p">(</span><span class="n">isd</span><span class="p">)</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">_BDraw</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_textDuration</span><span class="p">(</span><span class="n">isd</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">EBUTTDDocument</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_glyphCache</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_doc</span> <span class="o">=</span> <span class="n">doc</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_preprocess_divs</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_preprocess_regions</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">doc</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">cellResolution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cell_height</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">doc</span><span class="o">.</span><span class="n">binding</span><span class="o">.</span><span class="n">cellResolution</span><span class="o">.</span><span class="n">vertical</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cell_height</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">15</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;Cell height = </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cell_height</span><span class="p">))</span>
+
+<div class="viewcode-block" id="imscHrmValidator.validate">
+<a class="viewcode-back" href="../../../ebu_tt_live.scripts.html#ebu_tt_live.scripts.imsc_hrm_validator.imscHrmValidator.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">EBUTTDDocument</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Validate the EBU-TT-D document against the IMSC-HRM.</span>
+
+<span class="sd">        :param doc EBUTTDDocument: a validated EBUTTDDocument object</span>
+
+<span class="sd">        :return: True if the document is valid, False otherwise.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+
+        <span class="n">last_nonzero_presentation_time</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ipd</span><span class="p">)</span>
+
+        <span class="n">rv</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">timeline</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getIsdTimes</span><span class="p">();</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;timeline: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timeline</span><span class="p">))</span>
+
+        <span class="n">timeline_entries</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">timeline</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">timeline_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">timeline_entries</span><span class="p">):</span>
+            <span class="n">isd</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getIsd</span><span class="p">(</span>
+                <span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">],</span>
+                <span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="p">(</span><span class="n">timeline_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">timeline_entries</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_isEmptyISD</span><span class="p">(</span><span class="n">isd</span><span class="p">):</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;ISD beginning at </span><span class="si">{}</span><span class="s1"> is empty&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">]))</span>
+                <span class="k">continue</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">&#39;ISD beginning at </span><span class="si">{}</span><span class="s1"> is not empty&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">]))</span>
+
+            <span class="c1"># Work out how long we have to draw this</span>
+            <span class="n">available_draw_time</span> <span class="o">=</span> \
+                <span class="p">(</span><span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">]</span> <span class="o">-</span> <span class="n">last_nonzero_presentation_time</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">available_draw_time</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ipd</span><span class="p">:</span>
+                <span class="n">available_draw_time</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ipd</span>
+
+            <span class="c1"># remember for next time round the loop</span>
+            <span class="n">last_nonzero_presentation_time</span> <span class="o">=</span> <span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">]</span>
+
+            <span class="n">painting_dur</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_paintingDuration</span><span class="p">(</span><span class="n">isd</span><span class="p">)</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="s1">&#39;ISD beginning at </span><span class="si">{}</span><span class="s1"> has painting duration </span><span class="si">{}</span><span class="s1"> and available time </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">],</span>
+                    <span class="n">painting_dur</span><span class="p">,</span>
+                    <span class="n">available_draw_time</span>
+                <span class="p">))</span>
+            <span class="k">if</span> <span class="n">painting_dur</span> <span class="o">&gt;</span> <span class="n">available_draw_time</span><span class="p">:</span>
+                <span class="n">rv</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">&#39;ISD at </span><span class="si">{}</span><span class="s1"> fails validation&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timeline</span><span class="p">[</span><span class="n">timeline_idx</span><span class="p">]))</span>
+
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkGlyphCacheSize</span><span class="p">():</span>
+                <span class="n">rv</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">&#39;Glyph cache total NRGA is larger than NGBS&#39;</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">rv</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">&#39;Document is valid&#39;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">&#39;Document is not valid&#39;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">rv</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017, European Broadcasting Union.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

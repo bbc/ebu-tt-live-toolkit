@@ -1,0 +1,858 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>converters package &mdash; EBU-TT-Live Toolkit v3.1.0  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="validation package" href="ebu_tt_live.bindings.validation.html" />
+    <link rel="prev" title="raw Package" href="ebu_tt_live.bindings.raw.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            EBU-TT-Live Toolkit v3.1.0
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview of the EBU-TT live toolkit.</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nodes_and_carriage_mechanisms.html">Nodes and Carriage Mechanisms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#processing-nodes">Processing Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nodes_and_carriage_mechanisms.html#carriage-mechanisms">Carriage mechanisms</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystem_carriage_mechanism.html">Filesystem Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="websocket_carriage_mechanism.html">WebSocket Carriage Mechanism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="direct_carriage_mechanism.html">Direct Carriage Mechanism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scripts_and_their_functions.html">Scripts and their functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#the-ebu-run-script">The ebu-run script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-producer">Simple Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#simple-consumer">Simple consumer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#user-input-producer">User Input Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#distributor">Distributor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#handover-manager">Handover Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#buffer-delay-node">Buffer Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#deduplicator-node">DeDuplicator Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#denester-node">Denester Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#resequencer-node">Resequencer Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#retiming-delay-node">Retiming Delay Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#ebu-tt-1-producer">EBU-TT-1 Producer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#ebu-tt-d-encoder">EBU-TT-D Encoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#element-remover">Element Remover</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scripts_and_their_functions.html#validator">Validator</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configurator.html">Configuration files and <code class="docutils literal notranslate"><span class="pre">ebu-run</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configurator.html#the-configuration-file-structure">The configuration file structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Document and sequence validation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html">Validation framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html#ebu-tt-part-1-ebu-tt-part-3-and-ebu-tt-d-constraints">EBU-TT Part 1, EBU-TT Part 3 and EBU-TT-D constraints</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="validation_framework.html#ebu-tt-part-1-and-ebu-tt-part-3">EBU-TT Part 1 and EBU-TT Part 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="validation_framework.html#ebu-tt-part-3-and-ebu-tt-d">EBU-TT Part 3 and EBU-TT-D</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html#semantic-parser-patch">Semantic parser patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="validation_framework.html#validation-outside-document-objects">Validation outside document objects</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="validation_framework.html#imsc-hrm-validation">IMSC-HRM validation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_input_producer.html">User input producer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#demo">Demo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_input_producer.html#handover-manager">Handover Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="timing_resolution.html">Timing resolution and consumer logic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#document-timings">Document Timings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timing_resolution.html#sequence-timings">Sequence Timings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="segmentation.html">Segmentation of EBU-TT-Live document sequences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deduplication.html">DeDuplication of EBU-TT-Live documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="denesting.html">Denesting of EBU-TT-Live documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="denesting.html#merging-metadata">Merging metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="denesting.html#implementation-details">Implementation details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="denesting.html#removing-elements-from-their-parent-in-pyxb">Removing elements from their parent in pyxb</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="conversion_from_ebutt.html">Conversion of EBU-TT Part 1 documents to EBU-TT Live documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="conversion_from_ebutt.html#the-problem">The problem</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="conversion_to_ebuttd.html">Conversion of EBU-TT-Live documents to EBU-TT-D documents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="conversion_to_ebuttd.html#the-problem">The problem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="conversion_to_ebuttd.html#percentages-and-the-em-square">Percentages and the EM square</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="conversion_to_ebuttd.html#the-solution">The solution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="ebu_tt_live.html">Source code reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#layout-of-the-source-files">Layout of the source files</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ebu_tt_live.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="ebu_tt_live.bindings.html">bindings Package</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">bindings</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttdt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttdt</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebuttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebuttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ebutts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ebutts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttm"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttm</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ttp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ttp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._tts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_tts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._ittp"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_ittp</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings._itts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">_itts</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.bindings.html#module-ebu_tt_live.bindings.pyxb_utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pyxb_utils</span></code> Module</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="ebu_tt_live.bindings.html#subpackages">Subpackages</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.carriage.html">carriage Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.direct"><code class="xref py py-mod docutils literal notranslate"><span class="pre">direct</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.filesystem"><code class="xref py py-mod docutils literal notranslate"><span class="pre">filesystem</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.carriage.html#module-ebu_tt_live.carriage.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.clocks.html">clocks Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.local"><code class="xref py py-mod docutils literal notranslate"><span class="pre">local</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.clocks.html#module-ebu_tt_live.clocks.media"><code class="xref py py-mod docutils literal notranslate"><span class="pre">media</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.config.html">config Package - Component configurators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">config</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.backend"><code class="xref py py-mod docutils literal notranslate"><span class="pre">backend</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.carriage"><code class="xref py py-mod docutils literal notranslate"><span class="pre">carriage</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.adapters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">adapters</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.clocks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">clocks</span></code> module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.config.html#module-ebu_tt_live.config.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.documents.html">documents Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">documents</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_segmentation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_segmentation</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt3_splicer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_splicer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.converters"><code class="xref py py-mod docutils literal notranslate"><span class="pre">document_converters</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebutt1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt1</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.documents.html#module-ebu_tt_live.documents.ebuttd"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebuttd</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.examples.html">examples Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.examples.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">examples</span></code> Package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.node.html">node Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.interface"><code class="xref py py-mod docutils literal notranslate"><span class="pre">interface</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.ebutt1_ebutt3_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt1_ebutt3_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.delay"><code class="xref py py-mod docutils literal notranslate"><span class="pre">delay</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.distributing"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distributing</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.handover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">handover</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.deduplicator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">deduplicator</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.denester"><code class="xref py py-mod docutils literal notranslate"><span class="pre">denester</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.node.html#module-ebu_tt_live.node.element_remover"><code class="xref py py-mod docutils literal notranslate"><span class="pre">element_remover</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.scripts.html">scripts Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.common"><code class="xref py py-mod docutils literal notranslate"><span class="pre">common</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_run"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_run</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_dummy_encoder"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_dummy_encoder</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_interactive_shell"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_interactive_shell</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_simple_producer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_simple_producer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#module-ebu_tt_live.scripts.ebu_user_input_consumer"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebu_user_input_consumer</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.scripts.html#imsc-hrm-validator-module"><code class="xref py py-mod docutils literal notranslate"><span class="pre">imsc_hrm_validator</span></code> Module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.twisted.html">twisted Package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#id1"><code class="xref py py-mod docutils literal notranslate"><span class="pre">twisted</span></code> Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.base"><code class="xref py py-mod docutils literal notranslate"><span class="pre">base</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.node"><code class="xref py py-mod docutils literal notranslate"><span class="pre">node</span></code> Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.twisted.html#module-ebu_tt_live.twisted.websocket"><code class="xref py py-mod docutils literal notranslate"><span class="pre">websocket</span></code> Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.errors"><code class="xref py py-mod docutils literal notranslate"><span class="pre">errors</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ComponentCompatError"><code class="docutils literal notranslate"><span class="pre">ComponentCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ConfigurationError"><code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DataCompatError"><code class="docutils literal notranslate"><span class="pre">DataCompatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DiscardElement"><code class="docutils literal notranslate"><span class="pre">DiscardElement</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentDiscardedError"><code class="docutils literal notranslate"><span class="pre">DocumentDiscardedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.DocumentNotLoadedError"><code class="docutils literal notranslate"><span class="pre">DocumentNotLoadedError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.EndOfData"><code class="docutils literal notranslate"><span class="pre">EndOfData</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.ExtentMissingError"><code class="docutils literal notranslate"><span class="pre">ExtentMissingError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.IncompatibleSequenceError"><code class="docutils literal notranslate"><span class="pre">IncompatibleSequenceError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.InvalidRegionExtentType"><code class="docutils literal notranslate"><span class="pre">InvalidRegionExtentType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.InvalidRegionOriginType"><code class="docutils literal notranslate"><span class="pre">InvalidRegionOriginType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.LogicError"><code class="docutils literal notranslate"><span class="pre">LogicError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.OutsideSegmentError"><code class="docutils literal notranslate"><span class="pre">OutsideSegmentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.OverlappingActiveElementsError"><code class="docutils literal notranslate"><span class="pre">OverlappingActiveElementsError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.RegionExtendingOutsideDocumentError"><code class="docutils literal notranslate"><span class="pre">RegionExtendingOutsideDocumentError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SemanticValidationError"><code class="docutils literal notranslate"><span class="pre">SemanticValidationError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceNumberCollisionError"><code class="docutils literal notranslate"><span class="pre">SequenceNumberCollisionError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.SequenceOverridden"><code class="docutils literal notranslate"><span class="pre">SequenceOverridden</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.StopBranchIteration"><code class="docutils literal notranslate"><span class="pre">StopBranchIteration</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError"><code class="docutils literal notranslate"><span class="pre">TimeFormatError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatOverflowError"><code class="docutils literal notranslate"><span class="pre">TimeFormatOverflowError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeNegativeError"><code class="docutils literal notranslate"><span class="pre">TimeNegativeError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedAuthorsGroupError"><code class="docutils literal notranslate"><span class="pre">UnexpectedAuthorsGroupError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.UnexpectedSequenceIdentifierError.message"><code class="docutils literal notranslate"><span class="pre">UnexpectedSequenceIdentifierError.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.XMLParsingFailed"><code class="docutils literal notranslate"><span class="pre">XMLParsingFailed</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.strings"><code class="xref py py-mod docutils literal notranslate"><span class="pre">strings</span></code> Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ebu_tt_live.html#module-ebu_tt_live.utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utils</span></code> Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AbstractStaticMember.validate"><code class="docutils literal notranslate"><span class="pre">AbstractStaticMember.validate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AnyType"><code class="docutils literal notranslate"><span class="pre">AnyType</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.AutoRegisteringABCMeta"><code class="docutils literal notranslate"><span class="pre">AutoRegisteringABCMeta</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.ComparableMixin"><code class="docutils literal notranslate"><span class="pre">ComparableMixin</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RingBufferWithCallback.append"><code class="docutils literal notranslate"><span class="pre">RingBufferWithCallback.append()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.append"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.append()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBuffer.delete_file"><code class="docutils literal notranslate"><span class="pre">RotatingFileBuffer.delete_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.RotatingFileBufferStopped"><code class="docutils literal notranslate"><span class="pre">RotatingFileBufferStopped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread"><code class="docutils literal notranslate"><span class="pre">StoppableThread</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stop"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.StoppableThread.stopped"><code class="docutils literal notranslate"><span class="pre">StoppableThread.stopped()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.tokenize_english_document"><code class="docutils literal notranslate"><span class="pre">tokenize_english_document()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.utils.validate_types_only"><code class="docutils literal notranslate"><span class="pre">validate_types_only()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">EBU-TT-Live Toolkit v3.1.0</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="ebu_tt_live.html">Source code reference</a></li>
+          <li class="breadcrumb-item"><a href="ebu_tt_live.bindings.html">bindings Package</a></li>
+      <li class="breadcrumb-item active">converters package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ebu_tt_live.bindings.converters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="ebu_tt_live.bindings.raw.html" class="btn btn-neutral float-left" title="raw Package" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ebu_tt_live.bindings.validation.html" class="btn btn-neutral float-right" title="validation package" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="converters-package">
+<h1>converters package<a class="headerlink" href="#converters-package" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">converters</span></code> Package<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+</section>
+<section id="module-ebu_tt_live.bindings.converters.ebutt3_ebuttd">
+<span id="ebutt3-ebuttd-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt3_ebuttd</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.bindings.converters.ebutt3_ebuttd" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.bindings.converters.ebutt3_ebuttd.</span></span><span class="sig-name descname"><span class="pre">EBUTT3EBUTTDConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">media_clock</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calculate_active_area</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._activeArea_max_dp">
+<span class="sig-name descname"><span class="pre">_activeArea_max_dp</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._activeArea_max_dp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._adjusted_font_style_map">
+<span class="sig-name descname"><span class="pre">_adjusted_font_style_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._adjusted_font_style_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._adjusted_font_style_map" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._calculate_active_area">
+<span class="sig-name descname"><span class="pre">_calculate_active_area</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">document</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._calculate_active_area"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._calculate_active_area" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._child_spans_specify_times">
+<span class="sig-name descname"><span class="pre">_child_spans_specify_times</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._child_spans_specify_times"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._child_spans_specify_times" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._children_contain">
+<span class="sig-name descname"><span class="pre">_children_contain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container_elem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">binding_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._children_contain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._children_contain" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._dataset_key_for_font_styles">
+<span class="sig-name descname"><span class="pre">_dataset_key_for_font_styles</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'adjusted_sizing_styles'</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._dataset_key_for_font_styles" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._decode_origin_and_extent">
+<span class="sig-name descname"><span class="pre">_decode_origin_and_extent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">origin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extent</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._decode_origin_and_extent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._decode_origin_and_extent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._fix_fontsize">
+<span class="sig-name descname"><span class="pre">_fix_fontsize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">celem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._fix_fontsize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._fix_fontsize" title="Link to this definition"></a></dt>
+<dd><p>Generate styles with percent unit font size values.</p>
+<p>This function generates styles for the purpose of conversion from c,px
+values to percentage values.
+The fontSize attributes were removed in the initial styling copy
+function so here we generate new ones to serve
+our purpose best and easiest
+:param elem: the original instance
+:param celem: the converted instance
+:param parent: the parent of the original
+:param dataset: semantic dataset
+:return:</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._fontSize_max_dp">
+<span class="sig-name descname"><span class="pre">_fontSize_max_dp</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._fontSize_max_dp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._font_size_style_template">
+<span class="sig-name descname"><span class="pre">_font_size_style_template</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'autogenFontStyle_{}_{}_{}'</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._font_size_style_template" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._get_font_size_style">
+<span class="sig-name descname"><span class="pre">_get_font_size_style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertical</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizontal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._get_font_size_style"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._get_font_size_style" title="Link to this definition"></a></dt>
+<dd><p>Get a style with a font size, even if one doesn’t already exist.</p>
+<p>This function either points us to an already generated version of this
+style or creates it on demand.
+:param vertical:
+:param horizontal:
+:param line_height:
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._link_adjusted_fonts_styling">
+<span class="sig-name descname"><span class="pre">_link_adjusted_fonts_styling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">adjusted_fonts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_element</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._link_adjusted_fonts_styling"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._link_adjusted_fonts_styling" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._process_timing_from_timedelta">
+<span class="sig-name descname"><span class="pre">_process_timing_from_timedelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timing_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._process_timing_from_timedelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._process_timing_from_timedelta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._process_timing_type">
+<span class="sig-name descname"><span class="pre">_process_timing_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timing_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter._process_timing_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._process_timing_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._semantic_dataset">
+<span class="sig-name descname"><span class="pre">_semantic_dataset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter._semantic_dataset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_body">
+<span class="sig-name descname"><span class="pre">convert_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_body"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_body" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_br">
+<span class="sig-name descname"><span class="pre">convert_br</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">br_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_br"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_br" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_children">
+<span class="sig-name descname"><span class="pre">convert_children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_children" title="Link to this definition"></a></dt>
+<dd><p>Recursive step
+:param element:
+:param dataset:
+:return:</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_div">
+<span class="sig-name descname"><span class="pre">convert_div</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">div_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_div"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_div" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_document">
+<span class="sig-name descname"><span class="pre">convert_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_document" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_element">
+<span class="sig-name descname"><span class="pre">convert_element</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_element"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_element" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_head">
+<span class="sig-name descname"><span class="pre">convert_head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">head_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_head"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_head" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_layout">
+<span class="sig-name descname"><span class="pre">convert_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_layout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_layout" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_p">
+<span class="sig-name descname"><span class="pre">convert_p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_p"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_region">
+<span class="sig-name descname"><span class="pre">convert_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_span">
+<span class="sig-name descname"><span class="pre">convert_span</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">span_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_span"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_span" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_style">
+<span class="sig-name descname"><span class="pre">convert_style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_style"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_style" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_styling">
+<span class="sig-name descname"><span class="pre">convert_styling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">styling_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_styling"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_styling" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_tt">
+<span class="sig-name descname"><span class="pre">convert_tt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tt_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_tt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_tt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_unknown">
+<span class="sig-name descname"><span class="pre">convert_unknown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.convert_unknown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.convert_unknown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.map_type">
+<span class="sig-name descname"><span class="pre">map_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_element</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#EBUTT3EBUTTDConverter.map_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.EBUTT3EBUTTDConverter.map_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt3_ebuttd.roundAndStrip">
+<span class="sig-prename descclassname"><span class="pre">ebu_tt_live.bindings.converters.ebutt3_ebuttd.</span></span><span class="sig-name descname"><span class="pre">roundAndStrip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dp</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt3_ebuttd.html#roundAndStrip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt3_ebuttd.roundAndStrip" title="Link to this definition"></a></dt>
+<dd><p>Round the supplied value to dp decimal places and tidy the end.</p>
+<p>After rounding, strips any trailing zeros after the decimal point,
+and the decimal point itself if that’s the last thing we’re left with.</p>
+</dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.bindings.converters.ebutt1_ebutt3">
+<span id="ebutt1-ebutt3-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">ebutt1_ebutt3</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.bindings.converters.ebutt1_ebutt3" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.bindings.converters.ebutt1_ebutt3.</span></span><span class="sig-name descname"><span class="pre">EBUTT1EBUTT3Converter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_doc_id_as_seq_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Class to convert EBU-TT-1 documents into EBU-TT-3 documents.</p>
+<p>Includes a setting to extract the document identifier from metadata
+and use it as the output sequence identifier, or can just use a
+provided sequence identifier. The sequence number is always 1.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._rememberDocumentIdentifier">
+<span class="sig-name descname"><span class="pre">_rememberDocumentIdentifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">documentIdentifier_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter._rememberDocumentIdentifier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._rememberDocumentIdentifier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._semantic_dataset">
+<span class="sig-name descname"><span class="pre">_semantic_dataset</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._semantic_dataset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._sequenceIdentifier">
+<span class="sig-name descname"><span class="pre">_sequenceIdentifier</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._sequenceIdentifier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._use_doc_id_as_seq_id">
+<span class="sig-name descname"><span class="pre">_use_doc_id_as_seq_id</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter._use_doc_id_as_seq_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.calculate_times">
+<span class="sig-name descname"><span class="pre">calculate_times</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elem_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.calculate_times"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.calculate_times" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_body">
+<span class="sig-name descname"><span class="pre">convert_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_body"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_body" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_bodyMetadata">
+<span class="sig-name descname"><span class="pre">convert_bodyMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bodymetadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_bodyMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_bodyMetadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_br">
+<span class="sig-name descname"><span class="pre">convert_br</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">br_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_br"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_br" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_children">
+<span class="sig-name descname"><span class="pre">convert_children</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_children"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_children" title="Link to this definition"></a></dt>
+<dd><p>Recursive step to convert child elements.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>element</strong></p></li>
+<li><p><strong>dataset</strong></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_div">
+<span class="sig-name descname"><span class="pre">convert_div</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">div_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_div"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_div" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_divMetadata">
+<span class="sig-name descname"><span class="pre">convert_divMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">divmetadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_divMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_divMetadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_document">
+<span class="sig-name descname"><span class="pre">convert_document</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smpte_to_timedelta_converter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_document"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_document" title="Link to this definition"></a></dt>
+<dd><p>Convert the EBU-TT-1 Document to an EBU-TT-3 document.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>root_element</strong> – The binding class for the EBU-TT-1 document’s root element.</p></li>
+<li><p><strong>dataset</strong> – An optional dataset for passing information into the conversion.</p></li>
+<li><p><strong>ISMPTEtoTimedeltaConverter</strong> (<em>smpte_to_timedelta_converter</em>) – for mapping SMPTE to media timebase. Required if SMPTE timecodes are present.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return an EBU-TT-3 document’s root tt element<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_element">
+<span class="sig-name descname"><span class="pre">convert_element</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_element"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_element" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_head">
+<span class="sig-name descname"><span class="pre">convert_head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">head_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_head"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_head" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_headMetadata">
+<span class="sig-name descname"><span class="pre">convert_headMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">headMetadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_headMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_headMetadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_layout">
+<span class="sig-name descname"><span class="pre">convert_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_layout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_layout" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_metadata">
+<span class="sig-name descname"><span class="pre">convert_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_metadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_p">
+<span class="sig-name descname"><span class="pre">convert_p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_p"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_p" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_pMetadata">
+<span class="sig-name descname"><span class="pre">convert_pMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pmetadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_pMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_pMetadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_region">
+<span class="sig-name descname"><span class="pre">convert_region</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_region" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_span">
+<span class="sig-name descname"><span class="pre">convert_span</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">span_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_span"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_span" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_spanMetadata">
+<span class="sig-name descname"><span class="pre">convert_spanMetadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spanmetadata_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_spanMetadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_spanMetadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_style">
+<span class="sig-name descname"><span class="pre">convert_style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_style"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_style" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_styling">
+<span class="sig-name descname"><span class="pre">convert_styling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">styling_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_styling"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_styling" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_tt">
+<span class="sig-name descname"><span class="pre">convert_tt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tt_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_tt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_tt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_unknown">
+<span class="sig-name descname"><span class="pre">convert_unknown</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.convert_unknown"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.convert_unknown" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.map_type">
+<span class="sig-name descname"><span class="pre">map_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_element</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.map_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.map_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.pop_syncbase">
+<span class="sig-name descname"><span class="pre">pop_syncbase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.pop_syncbase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.pop_syncbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.push_syncbase">
+<span class="sig-name descname"><span class="pre">push_syncbase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sync_delta</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/ebutt1_ebutt3.html#EBUTT1EBUTT3Converter.push_syncbase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.ebutt1_ebutt3.EBUTT1EBUTT3Converter.push_syncbase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-ebu_tt_live.bindings.converters.timedelta_converter">
+<span id="timedelta-converter-module"></span><h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">timedelta_converter</span></code> Module<a class="headerlink" href="#module-ebu_tt_live.bindings.converters.timedelta_converter" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.bindings.converters.timedelta_converter.</span></span><span class="sig-name descname"><span class="pre">FixedOffsetSMPTEtoTimedeltaConverter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smpteReference</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameRate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameRateMultiplier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropMode</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter" title="ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter"><code class="xref py py-class docutils literal notranslate"><span class="pre">ISMPTEtoTimedeltaConverter</span></code></a></p>
+<p>Converts SMPTE timecodes to timedeltas with a fixed offset.</p>
+<p>This converter utility class uses a strategy that assumes a fixed offset,
+a reference SMPTE timecode value that is considered the zero point, and
+a continuous set of SMPTE timecodes monotonically increasing (aside
+from drop frames). It should not be used in cases where there may be
+discontinuities in the timecode, since it will give incorrect results.</p>
+<p>The object
+uses the <code class="docutils literal notranslate"><span class="pre">frameRate</span></code>, <code class="docutils literal notranslate"><span class="pre">frameRateMultiplier</span></code> and <code class="docutils literal notranslate"><span class="pre">dropMode</span></code> to
+calculate the equivalent timedelta output value for any
+given input SMPTE timecode, and raises an exception if an attempt
+is made to convert a timecode that is earlier than the zero point.
+This can be avoided by calling <a class="reference internal" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.can_convert" title="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.can_convert"><code class="xref py py-func docutils literal notranslate"><span class="pre">can_convert()</span></code></a> to check first.</p>
+<p>Alternatively call <a class="reference internal" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.timedelta" title="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.timedelta"><code class="xref py py-func docutils literal notranslate"><span class="pre">timedelta()</span></code></a> directly in a <code class="docutils literal notranslate"><span class="pre">try</span></code> block
+and catch the <a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeNegativeError" title="ebu_tt_live.errors.TimeNegativeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ebu_tt_live.errors.TimeNegativeError</span></code></a> instead,
+which avoids essentially running the same code twice.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._calc_effective_frame_rate">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_calc_effective_frame_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frameRate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameRateMultiplier</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter._calc_effective_frame_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._calc_effective_frame_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._calculate_s">
+<span class="sig-name descname"><span class="pre">_calculate_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smpte_time</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter._calculate_s"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._calculate_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._counted_frames">
+<span class="sig-name descname"><span class="pre">_counted_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minutes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter._counted_frames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._counted_frames" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._dropMode">
+<span class="sig-name descname"><span class="pre">_dropMode</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._dropMode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._dropped_frames">
+<span class="sig-name descname"><span class="pre">_dropped_frames</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hours</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minutes</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter._dropped_frames"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._dropped_frames" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._effectiveFrameRate">
+<span class="sig-name descname"><span class="pre">_effectiveFrameRate</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._effectiveFrameRate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._frameRate">
+<span class="sig-name descname"><span class="pre">_frameRate</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._frameRate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._frm_regex">
+<span class="sig-name descname"><span class="pre">_frm_regex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">re.compile('(?P&lt;numerator&gt;\\d+)\\s(?P&lt;denominator&gt;\\d+)')</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._frm_regex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._is_dropped_frame">
+<span class="sig-name descname"><span class="pre">_is_dropped_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minutes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter._is_dropped_frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._is_dropped_frame" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._smpteReferenceS">
+<span class="sig-name descname"><span class="pre">_smpteReferenceS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._smpteReferenceS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._tc_regex">
+<span class="sig-name descname"><span class="pre">_tc_regex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">re.compile('([0-9][0-9]):([0-5][0-9]):([0-5][0-9]):([0-9][0-9])')</span></span><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter._tc_regex" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.can_convert">
+<span class="sig-name descname"><span class="pre">can_convert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smpte_time</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter.can_convert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.can_convert" title="Link to this definition"></a></dt>
+<dd><p>Check if a given timecode can successfully be converted to a timedelta.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>smpte_time</strong> – The test value</p>
+</dd>
+<dt class="field-even">Return Boolean<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the timecode can successfully be converted</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError" title="ebu_tt_live.errors.TimeFormatError"><strong>TimeFormatError</strong></a> – if the frames value is illegal</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.timedelta">
+<span class="sig-name descname"><span class="pre">timedelta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">smpte_time</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#FixedOffsetSMPTEtoTimedeltaConverter.timedelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.FixedOffsetSMPTEtoTimedeltaConverter.timedelta" title="Link to this definition"></a></dt>
+<dd><p>Convert a timecode to a timedelta.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>smpte_time</strong> – The timecode value to convert</p>
+</dd>
+<dt class="field-even">Return timedelta<span class="colon">:</span></dt>
+<dd class="field-even"><p>The equivalent timedelta</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeNegativeError" title="ebu_tt_live.errors.TimeNegativeError"><strong>TimeNegativeError</strong></a> – if the timecode occurs before the reference zero point</p></li>
+<li><p><a class="reference internal" href="ebu_tt_live.html#ebu_tt_live.errors.TimeFormatError" title="ebu_tt_live.errors.TimeFormatError"><strong>TimeFormatError</strong></a> – if the frames value is illegal</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ebu_tt_live.bindings.converters.timedelta_converter.</span></span><span class="sig-name descname"><span class="pre">ISMPTEtoTimedeltaConverter</span></span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#ISMPTEtoTimedeltaConverter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter.can_convert">
+<span class="sig-name descname"><span class="pre">can_convert</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#ISMPTEtoTimedeltaConverter.can_convert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter.can_convert" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter.timedelta">
+<span class="sig-name descname"><span class="pre">timedelta</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/ebu_tt_live/bindings/converters/timedelta_converter.html#ISMPTEtoTimedeltaConverter.timedelta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ebu_tt_live.bindings.converters.timedelta_converter.ISMPTEtoTimedeltaConverter.timedelta" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ebu_tt_live.bindings.raw.html" class="btn btn-neutral float-left" title="raw Package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ebu_tt_live.bindings.validation.html" class="btn btn-neutral float-right" title="validation package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2017, European Broadcasting Union.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

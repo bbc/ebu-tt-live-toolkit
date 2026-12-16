@@ -2,12 +2,8 @@ Feature: EBU-TT-D lineHeight conversion
 
     On converting to EBU-TT-D, lineHeight values must be translated into percentages.
 
-    Examples:
-        | xml_file                     |
-        | style_element_references.xml |
-
-    Scenario: The value of tts:lineHeight shall be recalculated and expressed in percentage
-        Given an xml file <xml_file>
+    Scenario Outline: The value of tts:lineHeight shall be recalculated and expressed in percentage
+        Given an xml file "style_element_references.xml"
         When it contains style "s1"
         And style "s1" has attribute "lineHeight" set to <lineHeight>
         And style "s1" has attribute "fontSize" set to <fontSize>

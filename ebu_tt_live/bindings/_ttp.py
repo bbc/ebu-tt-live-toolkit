@@ -1,2 +1,1 @@
-# -*- coding: utf-8 -*-
-from ebu_tt_live.bindings.raw._ttp import *
+from .raw._ttp import *

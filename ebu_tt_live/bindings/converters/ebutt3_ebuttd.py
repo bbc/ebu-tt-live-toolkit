@@ -1,25 +1,55 @@
-from ebu_tt_live.bindings import ttd, tt_type, body_type, d_body_type, \
-    div_type, d_div_type, p_type, d_p_type, span_type, d_span_type, \
-    br_type, d_br_type, d_head_type, d_style_type, \
-    d_styling_type, head_type, style_type, styling, layout, d_layout_type, \
-    region_type, d_region_type, ebuttdt, StyledElementMixin
-from ebu_tt_live.bindings._ebuttm import headMetadata_type, documentMetadata
-from ebu_tt_live.bindings._ebuttdt import PercentageExtentType, \
-    PercentageOriginType, PercentageLineHeightType, \
-    CellFontSizeType, PercentageFontSizeType
-from ebu_tt_live.project import name, version
-from ebu_tt_live.errors import InvalidRegionExtentType, \
-    InvalidRegionOriginType, \
-    SemanticValidationError
-from ebu_tt_live.strings import ERR_REGION_ORIGIN_TYPE, \
-    ERR_REGION_EXTENT_TYPE, \
-    ERR_SEMANTIC_VALIDATION_EXPECTED
 import copy
 import logging
-from pyxb.binding.basis import NonElementContent, ElementContent
+
+from pyxb.binding.basis import ElementContent, NonElementContent
+
+from ebu_tt_live.bindings import (
+    StyledElementMixin,
+    body_type,
+    br_type,
+    d_body_type,
+    d_br_type,
+    d_div_type,
+    d_head_type,
+    d_layout_type,
+    d_p_type,
+    d_region_type,
+    d_span_type,
+    d_style_type,
+    d_styling_type,
+    div_type,
+    ebuttdt,
+    head_type,
+    layout,
+    p_type,
+    region_type,
+    span_type,
+    style_type,
+    styling,
+    tt_type,
+    ttd,
+)
+from ebu_tt_live.bindings._ebuttdt import (
+    CellFontSizeType,
+    PercentageExtentType,
+    PercentageFontSizeType,
+    PercentageLineHeightType,
+    PercentageOriginType,
+)
+from ebu_tt_live.bindings._ebuttm import documentMetadata, headMetadata_type
+from ebu_tt_live.errors import (
+    InvalidRegionExtentType,
+    InvalidRegionOriginType,
+    SemanticValidationError,
+)
+from ebu_tt_live.project import name, version
+from ebu_tt_live.strings import (
+    ERR_REGION_EXTENT_TYPE,
+    ERR_REGION_ORIGIN_TYPE,
+    ERR_SEMANTIC_VALIDATION_EXPECTED,
+)
 
 log = logging.getLogger(__name__)
-
 
 DEFAULT_CELL_FONT_SIZE = CellFontSizeType('1c')
 DEFAULT_LINE_HEIGHT = 'normal'
@@ -35,16 +65,18 @@ def roundAndStrip(value, dp):
     if (dp < 0):
         value = round(value, dp)
         dp = 0
-    template = '{{:.{}f}}'.format(dp)
+    template = f'{{:.{dp}f}}'
     rv = template.format(value)
     if (dp > 0):
         rv = rv.rstrip('0').rstrip('.')
     return rv
 
+# NOTE: Some of the code below includes handling of SMPTE time base, which was
+# removed from version 1.0 of the specification.
 
-class EBUTT3EBUTTDConverter(object):
 
-    _media_clock = None
+class EBUTT3EBUTTDConverter:
+
     _font_size_style_template = 'autogenFontStyle_{}_{}_{}'
     _fontSize_max_dp = 2
     _activeArea_max_dp = 3
@@ -124,8 +156,10 @@ class EBUTT3EBUTTDConverter(object):
                         roundAndStrip(vertical, self._fontSize_max_dp) + '%'
                 else:
                     font_size = \
-                        roundAndStrip(horizontal, self._fontSize_max_dp) + '% ' \
-                        + roundAndStrip(vertical, self._fontSize_max_dp) + '%'
+                        f'{roundAndStrip(
+                            horizontal, self._fontSize_max_dp)}% ' \
+                        f'{roundAndStrip(
+                            vertical, self._fontSize_max_dp)}%'
 
             instance = d_style_type(
                 id=font_style_id,
@@ -152,7 +186,9 @@ class EBUTT3EBUTTDConverter(object):
         :param dataset: semantic dataset
         :return:
         """
-        if isinstance(elem, (region_type, body_type, div_type, p_type, span_type)):
+        if isinstance(
+                elem,
+                (region_type, body_type, div_type, p_type, span_type)):
             if elem.computed_style is None:
                 raise SemanticValidationError(ERR_SEMANTIC_VALIDATION_EXPECTED)
             specified_font_size = elem.specified_style.fontSize
@@ -170,7 +206,8 @@ class EBUTT3EBUTTDConverter(object):
                 if parent.computed_style.fontSize is not None:
                     parent_computed_font_size = parent.computed_style.fontSize
                 if parent.computed_style.lineHeight is not None:
-                    parent_computed_line_height = parent.computed_style.lineHeight
+                    parent_computed_line_height = \
+                        parent.computed_style.lineHeight
 
             required_font_size = None
             required_line_height = None
@@ -181,10 +218,13 @@ class EBUTT3EBUTTDConverter(object):
                 # elements. Note the assumption written above is probably
                 # wrong: a region can reference a style with a fontSize
                 # element. This is somewhat confusing in the specification.
-                if isinstance(elem, (body_type, region_type)) and computed_font_size is None:
+                if isinstance(elem, (body_type, region_type)) \
+                   and computed_font_size is None:
                     computed_font_size = DEFAULT_CELL_FONT_SIZE
 
-                if isinstance(elem, (region_type, body_type, div_type, p_type, span_type)):
+                if isinstance(
+                        elem,
+                        (region_type, body_type, div_type, p_type, span_type)):
                     # Since we eliminated all our fontSize attributes from the
                     # original styles here it is as simple as computing based
                     # on the default value.
@@ -192,7 +232,8 @@ class EBUTT3EBUTTDConverter(object):
                                   CellFontSizeType) \
                        and computed_font_size != DEFAULT_CELL_FONT_SIZE:
 
-                        if parent_computed_font_size.vertical != computed_font_size.vertical:
+                        if parent_computed_font_size.vertical \
+                           != computed_font_size.vertical:
                             required_font_size = \
                                 computed_font_size / parent_computed_font_size
 
@@ -246,8 +287,9 @@ class EBUTT3EBUTTDConverter(object):
                 else:
                     celem.style.insert(0, adjusted_style.id)
         else:
-            log.warn(
-                'EBUTT3EBUTTDConverter._fix_fontsize() called on unexpected element {}'.format(type(elem).__name__))  # noqa: E501
+            log.warning(
+                f'EBUTT3EBUTTDConverter._fix_fontsize() called on '
+                f'unexpected element {type(elem).__name__}')
 
     def _link_adjusted_fonts_styling(self, adjusted_fonts, root_element):
         if not adjusted_fonts:
@@ -265,7 +307,7 @@ class EBUTT3EBUTTDConverter(object):
 
         activated_region_ids = dataset['activated_region_ids']
         if len('activated_region_ids') == 0:
-            log.warn('No regions activated in document')
+            log.warning('No regions activated in document')
 
             # Check for default region condition, which is a special case
             # that only occurs when no regions are defined at all in the
@@ -273,10 +315,10 @@ class EBUTT3EBUTTDConverter(object):
             # never occur
             if document.head.layout is None \
                     or len(document.head.layout.region) == 0:
-                log.warn('Default region used - not legal in EBU-TT-D')
+                log.warning('Default region used - not legal in EBU-TT-D')
                 document.activeArea = '0% 0% 100% 100%'
             else:
-                log.warn('No regions referenced: not adding activeArea.')
+                log.warning('No regions referenced: not adding activeArea.')
         elif document.head.layout is not None:
             left = top = right = bottom = None
             region_found = False
@@ -294,25 +336,24 @@ class EBUTT3EBUTTDConverter(object):
 
                         region_found = True
                     else:
-                        if region_l < left:
-                            left = region_l
-                        if region_r > right:
-                            right = region_r
-                        if region_t < top:
-                            top = region_t
-                        if region_b > bottom:
-                            bottom = region_b
+                        left = min(left, region_l)  # ty: ignore[invalid-argument-type]
+                        right = max(right, region_r)  # ty: ignore[invalid-argument-type]
+                        top = min(top, region_t)  # ty: ignore[invalid-argument-type]
+                        bottom = max(bottom, region_b)  # ty: ignore[invalid-argument-type]
 
             if region_found:
-                document.activeArea = '{}% {}% {}% {}%'.format(
-                    roundAndStrip(left, self._activeArea_max_dp),
-                    roundAndStrip(top, self._activeArea_max_dp),
-                    roundAndStrip(right - left, self._activeArea_max_dp),
-                    roundAndStrip(bottom - top, self._activeArea_max_dp)
-                )
-                log.info('Found active regions, set document.activeArea to {}'.format(document.activeArea))
+                document.activeArea = \
+                    f'{roundAndStrip(left, self._activeArea_max_dp)}% ' \
+                    f'{roundAndStrip(top, self._activeArea_max_dp)}% ' \
+                    f'{roundAndStrip(
+                        right - left, self._activeArea_max_dp)}% ' \
+                    f' {roundAndStrip(  # ty: ignore[unsupported-operator]
+                        bottom - top, self._activeArea_max_dp)}%'  # ty: ignore[unsupported-operator]
+                log.info(
+                    'Found active regions, set document.activeArea to '
+                    f'{document.activeArea}')
             else:
-                log.warn('None of the active regions found')
+                log.warning('None of the active regions found')
         else:
             log.error(
                 'EBU-TT-D Document refers to regions but has no layout')
@@ -395,7 +436,8 @@ class EBUTT3EBUTTDConverter(object):
             return new_r
 
         new_elem = d_layout_type(
-            region=[convert_and_fix_fontsize(r, dataset) for r in layout_in.region]
+            region=[
+                convert_and_fix_fontsize(r, dataset) for r in layout_in.region]
         )
 
         # Fill in the gaps with default values
@@ -467,13 +509,13 @@ class EBUTT3EBUTTDConverter(object):
         for s in ordered_styles:
             computed_style.add(s)
         color = computed_style.color
-        if color is not None:
-            if isinstance(color, ebuttdt.namedColorType):
-                color = ebuttdt.named_color_to_rgba(color)
+        if color is not None \
+           and isinstance(color, ebuttdt.namedColorType):
+            color = ebuttdt.named_color_to_rgba(color)
         backgroundColor = computed_style.backgroundColor
-        if backgroundColor is not None:
-            if isinstance(backgroundColor, ebuttdt.namedColorType):
-                backgroundColor = ebuttdt.named_color_to_rgba(backgroundColor)
+        if backgroundColor is not None \
+           and isinstance(backgroundColor, ebuttdt.namedColorType):
+            backgroundColor = ebuttdt.named_color_to_rgba(backgroundColor)
         new_elem = d_style_type(
             *self.convert_children(computed_style, dataset),
             id=computed_style.id,
@@ -517,7 +559,7 @@ class EBUTT3EBUTTDConverter(object):
         new_metadata = self.convert_element(body_in.metadata, dataset)
 
         if len(new_div_list) == 0 and new_metadata is None:
-            log.warn('Removing an empty body element')
+            log.warning('Removing an empty body element')
             return None
 
         new_elem = d_body_type(
@@ -546,7 +588,7 @@ class EBUTT3EBUTTDConverter(object):
         new_metadata = self.convert_element(div_in.metadata, dataset)
 
         if len(new_p_list) == 0 and new_metadata is None:
-            log.warn('Removing an empty div element')
+            log.warning('Removing an empty div element')
             return None
 
         new_elem = d_div_type(
@@ -573,7 +615,8 @@ class EBUTT3EBUTTDConverter(object):
     def convert_p(self, p_in, dataset):
         specify_times = not self._child_spans_specify_times(p_in, dataset)
         dataset['span_specify_times'] = not specify_times
-        dataset['br_begin'] = None if specify_times else p_in.computed_begin_time
+        dataset['br_begin'] = None \
+            if specify_times else p_in.computed_begin_time
         dataset['br_end'] = None if specify_times else p_in.computed_end_time
         dataset['br_in_a_span'] = False
 
@@ -693,7 +736,10 @@ class EBUTT3EBUTTDConverter(object):
                         )
                     output.append(conv_elem)
             else:
-                raise Exception('Can this even happen!??!?!?!')
+                raise TypeError(
+                    f'Child item of Element has type {type(item).__name__} '
+                    'and is neither ElementContent nor NonElementContent.'
+                    ' This should not be possible!')
         return output
 
     def convert_element(self, element, dataset):

@@ -1,17 +1,22 @@
 
-from .timing import TimingValidationMixin
-from .base import SemanticValidationMixin, IDMixin
-from ebu_tt_live.errors import DiscardElement
 from pyxb.binding.basis import NonElementContent
 
+from ebu_tt_live.errors import DiscardElement
 
-class ContentContainerMixin(object):
+from .base import IDMixin, SemanticValidationMixin
+from .timing import TimingValidationMixin
+
+
+class ContentContainerMixin:
 
     def is_empty(self):
         """
-        This check is made necessary by some splitting edge cases of content. To make empty containers are not included
-        one should check if there really was anything useful in the container. This function is meant to be
-        implemented by the subclasses of this class to make sure the container checks for the right constraints.
+        This check is made necessary by some splitting edge cases of content.
+        To make empty containers are not included one should check if there
+        really was anything useful in the container. This function is meant to
+        be implemented by the subclasses of this class to make sure the
+        container checks for the right constraints.
+
         :return:
         """
         raise NotImplementedError()
@@ -22,20 +27,23 @@ class ContentContainerMixin(object):
 
 
 class SubtitleContentContainer(
-        ContentContainerMixin, IDMixin, TimingValidationMixin, SemanticValidationMixin):
+        ContentContainerMixin,
+        IDMixin,
+        TimingValidationMixin,
+        SemanticValidationMixin):
 
     def contains_subtitles(self):
-        if len(self.br):
+        if len(self.br):  # ty: ignore[missing-attribute]
             return True
 
-        if len(self.span):
+        if len(self.span):  # ty: ignore[missing-attribute]
             return True
 
-        for item in self.orderedContent():
+        for item in self.orderedContent():  # ty: ignore[missing-attribute]
             # Last resort check for text content
-            if isinstance(item, NonElementContent):
-                if not item.value.isspace():
-                    return True
+            if isinstance(item, NonElementContent) \
+               and not item.value.isspace():
+                return True
 
         return False
 
@@ -47,36 +55,30 @@ class SubtitleContentContainer(
         if end is not None:
             if end <= self.computed_begin_time:
                 str_lines.append(
-                    '{} Timings: [({} - {})({} -{})(discarded)]'.format(
-                        self.__class__.__name__,
-                        self.begin,
-                        self.end,
-                        self.computed_begin_time,
-                        self.computed_end_time
-                    )
+                    f'{self.__class__.__name__} Timings: '
+                    f'[({self.begin} - {self.end})({self.computed_begin_time} '  # ty: ignore[missing-attribute]
+                    f'-{self.computed_end_time})(discarded)]'
                 )
             else:
-                if self.computed_end_time is not None and end < self.computed_end_time:
-                    res_end_time = end
-                elif self.computed_end_time is None:
+                if self.computed_end_time is not None \
+                   and end < self.computed_end_time \
+                   or self.computed_end_time is None:
                     res_end_time = end
                 else:
                     res_end_time = self.computed_end_time
                 str_lines.append(
-                    '{} Timings: [({} - {})({} - {})({} - {})]'.format(
-                        self.__class__.__name__,
-                        self.begin,
-                        self.end,
-                        self.computed_begin_time,
-                        self.computed_end_time,
-                        begin if begin is not None and begin > self.computed_begin_time else self.computed_begin_time,
-                        res_end_time
-                    )
+                    f'{self.__class__.__name__} Timings: '
+                    f'[({self.begin} - {self.end})'  # ty: ignore[missing-attribute]
+                    f'({self.computed_begin_time} - {self.computed_end_time})'
+                    f'({begin if begin is not None
+                        and begin > self.computed_begin_time
+                        else self.computed_begin_time} - {res_end_time})]'
                 )
-        for item in self.orderedContent():
+        for item in self.orderedContent():  # ty: ignore[missing-attribute]
             if isinstance(item, NonElementContent):
-                str_lines.append('{}'.format(item.value))
+                str_lines.append(f'{item.value}')
             else:
-                str_lines.append(item.value.content_to_string(begin=begin, end=end))
+                str_lines.append(
+                    item.value.content_to_string(begin=begin, end=end))
 
         return '\n'.join(str_lines)

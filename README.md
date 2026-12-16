@@ -1,16 +1,16 @@
-![Build Status](https://github.com/ebu/ebu-tt-live-toolkit/actions/workflows/test.yml/badge.svg)
-![Build Status](https://github.com/ebu/ebu-tt-live-toolkit/actions/workflows/docs_and_ui.yml/badge.svg)
-[![Coverage Status](https://coveralls.io/repos/github/ebu/ebu-tt-live-toolkit/badge.svg?branch=ebu_master)](https://coveralls.io/github/ebu/ebu-tt-live-toolkit?branch=ebu_master)
+![Build Status](https://github.com/bbc/ebu-tt-live-toolkit/actions/workflows/test.yml/badge.svg)
+![Build Status](https://github.com/bbc/ebu-tt-live-toolkit/actions/workflows/docs_and_ui.yml/badge.svg)
+[![Coverage Status](https://coveralls.io/repos/github/bbc/ebu-tt-live-toolkit/badge.svg?branch=main)](https://coveralls.io/github/bbc/ebu-tt-live-toolkit?branch=main)
 
 # ebu-tt-live-toolkit
 
-This is the repository for the interoperability kit of [EBU-TT Live](https://tech.ebu.ch/publications/tech3370).
+This is the BBC fork of the repository for the interoperability kit of [EBU-TT Live](https://tech.ebu.ch/publications/tech3370).
 
 The kit is envisaged to contain a set of components for generating, testing and distributing subtitle documents in EBU-TT Part 3 format.
 
 This is an open source project. Anyone is welcome to contribute to the development of the components. Please see the [wiki](https://github.com/ebu/ebu-tt-live-toolkit/wiki) for the list of required components, guidelines and release plan.
 
-The project home page is at [http://ebu.github.io/ebu-tt-live-toolkit/](http://ebu.github.io/ebu-tt-live-toolkit/) and links to the pre-built documentation.
+The EBU project home page is at [http://ebu.github.io/ebu-tt-live-toolkit/](http://ebu.github.io/ebu-tt-live-toolkit/) and links to the pre-built documentation.
 
 We have a Slack team called [ebu-tt-lit](https://ebu-tt-lit.slack.com) for day to day communications, questions etc. Please join up!
 
@@ -19,26 +19,13 @@ If you would like to contribute or join the Slack team, please contact <subtitli
 Preparing the build environment with poetry
 ==============================================
 
-Make sure you have nodejs, Python 3.11 and poetry. 
+Make sure you have python 3.14+. Make sure you have [`uv`](https://docs.astral.sh/uv/) installed.
 
-To install the dependencies via poetry:
-     
-     poetry install
+If you have `uv` but not Python 3.14 you can make uv install it by:
 
-or
-     make
+    uv python install 3.14
 
-To open a poetry shell (which you don't have to do, because you can prefix all commands with `poetry run`):
-
-     poetry shell
-
-Once you are in the correct virtual environment after running `poetry shell`, Your prompt should display something like below:
-
-     (ebu-tt-live-py3.11) bash-3.2$
-
-If your virtual environment doesn't have the correct python version then you can run the below command before running `poetry shell`:
-
-     poetry env use python3.11
+The package can be built by typing make if you have GNU build tooling on your system.
 
 To Build the runtime system using make:
 
@@ -46,24 +33,14 @@ To Build the runtime system using make:
 
 To Run tests:
 
-     make bindings test
-
-To Generate Documentation, follow the instructions to install graphviz, below, then run:
+     uv run pyxbgen --binding-root=. -m __init__ --schema-root=./ebu_tt_live/xsd/ -r -u ebutt_all.xsd --module-prefix=ebu_tt_live.bindings
 
      make docs
-
-To exit poetry shell:
-
-     exit
 
 After this you are supposed to be able to launch the command line tools this python package
 provides i.e.:
 
-    ebu-dummy-encoder
-
-or if you are not in a poetry shell, 
-
-    poetry run ebu-dummy-encoder
+    uv run ebu-dummy-encoder
 
 Windows users
 =============
@@ -77,7 +54,7 @@ This will make sure a virtual environment is created and activated and installs 
 
 After that the following command should work:
 
-    ebu-dummy-encoder
+    uv run ebu-dummy-encoder
 
 The Schema definitions XSD
 ==========================
@@ -102,22 +79,22 @@ Below is a list of some of the key components. .
 
 The simple producer is the beginning of the data pipeline. It generates EBU-TT-Live documents in a timed manner. In the repository root there is a *test.html* file that can be used for manual testing of the producer in any websocket capable browser. To run it use `ebu-run`:
 
-    `ebu-run --admin.conf ebu_tt_live/examples/config/simple_producer.json`
+  `uv run ebu-run --admin.conf ebu_tt_live/examples/config/simple_producer.json`
 
 The simple consumer connects to the producer or later on in the pipeline, assuming there are more components inserted.
 
-  `ebu-run --admin.conf ebu_tt_live/examples/config/simple_consumer.json`
+  `uv run ebu-run --admin.conf ebu_tt_live/examples/config/simple_consumer.json`
 
 The User Input producer is a web page with a user interface that allows you to send subtitle documents and view the output of a downstream node. For complete documentation see `docs/build/html/user_input_producer.html`.
 
 To run a configuration of components, use a configuration file with multiple nodes defined. For example, this will create 3 nodes: a distributer that listens to the UIP and two consumers that subscribe to the distributer:
 
-  `ebu-run --admin.conf ebu_tt_live/examples/config/user_input_producer_dist_consumers.json`   
+  `uv run ebu-run --admin.conf ebu_tt_live/examples/config/user_input_producer_dist_consumers.json`   
 
 Documentation
 =============
 
-**Go straight to the [pre-built documentation for the current master branch](http://ebu.github.io/ebu-tt-live-toolkit/html/index.html).**
+**Go straight to the [pre-built documentation for the current BBC fork main branch](http://bbc.github.io/ebu-tt-live-toolkit/html/index.html).**
 
 The documentation framework uses the popular Sphinx documentation generating engine and autodoc plugins to give
 developers the flexibility of writing Extra documentation interleaved with the autogenerated documentation created by
@@ -135,25 +112,18 @@ Documentation can be generated based on the sources in the docs/source directory
 requirements.txt (which is done automatically by the make command) documentation can be generated by one of the
 following three ways:
 
- 1 Calling the sphinx-build command line script that comes with sphinx. WARNING: Platform-dependent path-separators.
-
-```Shell
-poetry run sphinx-build -b html docs/source docs/build
-```
-
-or
-
-```Shell
-make docs
-```
-
- 2 Running make in the docs directory where separate makefiles and a make.bat file is giving a variety of options.
+ 1 Running make in the docs directory where separate makefiles and a make.bat file is giving a variety of options.
 
 ```Shell
 cd docs
 make html
 ```
 
+ 2 Calling the sphinx-build command line script that comes with sphinx. WARNING: Platform-dependent path-separators.
+
+```Shell
+uv run sphinx-build -b html docs/source/ docs/build/html
+```
 
 ## Previewing the documentation
 

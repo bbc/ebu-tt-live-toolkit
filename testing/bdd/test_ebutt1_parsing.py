@@ -1,7 +1,9 @@
+from testing.bdd.conftest import legacy_name
 import pytest
-from pytest_bdd import parsers, scenarios, when, then
-from ebu_tt_live.documents import EBUTT1Document
+from pytest_bdd import parsers, scenarios, then, when
 from pyxb.exceptions_ import IncompleteElementContentError, UnrecognizedAttributeError
+
+from ebu_tt_live.documents import EBUTT1Document
 
 scenarios('features/ebutt1/ebutt1_validity.feature')
 
@@ -16,7 +18,8 @@ def when_document_body_contains_attribute(template_dict, attribute):
     template_dict[attribute] = True
 
 
-@when('the document contains an ebuttp attribute <attribute>')
+@when(**legacy_name(
+    'the document contains an ebuttp attribute <attribute>'))
 def when_document_contains_ebuttp_attribute(template_dict, attribute):
     template_dict['ebuttp'] = True
     template_dict[attribute] = True

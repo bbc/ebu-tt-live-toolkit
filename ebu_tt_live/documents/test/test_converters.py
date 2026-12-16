@@ -1,14 +1,25 @@
-from unittest import TestCase
-from datetime import timedelta
 import os
-from ebu_tt_live.documents.converters import ebutt3_to_ebuttd, ebutt1_to_ebutt3
-from ebu_tt_live.documents.ebutt3 import EBUTT3Document
-from ebu_tt_live.documents.ebutt1 import EBUTT1Document
+from datetime import timedelta
+from unittest import TestCase
+
+from pyxb import PyXBException
+
+from ebu_tt_live.bindings import (
+    br_type,
+    div_type,
+    ebuttdt,
+    p_type,
+    region_type,
+    span_type,
+    style_type,
+    styling,
+    tt1_head_type,
+    tt1_layout_type,
+)
 from ebu_tt_live.clocks.media import MediaClock
-from ebu_tt_live.bindings import tt1_head_type, styling, \
-    style_type, tt1_layout_type, region_type, div_type, p_type, \
-    span_type, br_type, ebuttdt
-from pyxb.exceptions_ import PyXBException
+from ebu_tt_live.documents.converters import ebutt1_to_ebutt3, ebutt3_to_ebuttd
+from ebu_tt_live.documents.ebutt1 import EBUTT1Document
+from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 
 
 class TestEBUTT3ToEBUTTDConverter(TestCase):

@@ -1,13 +1,8 @@
 @styles @document @ebuttd_conversion 
 Feature: Remove style elements that refer to other style elements
 
-  Examples:
-    | xml_file                     |
-    | style_element_references.xml |
-
-
   Scenario: Convert style element with reference to another style to a presentationally equivalent one
-    Given an xml file <xml_file>
+    Given an xml file "style_element_references.xml"
     When  it contains style "s_default"
     And   style "s_default" has attribute "color" set to "white"
     And   style "s_default" has attribute "backgroundColor" set to "black"
@@ -30,7 +25,7 @@ Feature: Remove style elements that refer to other style elements
 
 
   Scenario: Convert padding specifed on style applied to region to padding specified only on region when padding is on both style and region
-    Given an xml file <xml_file>
+    Given an xml file "style_element_references.xml"
     When  the document has an extent of "100px 100px"
     And   it contains style "s1"
     And   style "s1" has attribute "padding" set to "10px"
@@ -48,7 +43,7 @@ Feature: Remove style elements that refer to other style elements
 
 
   Scenario: Convert padding specifed on style applied to region to padding specified only on region when padding is only on style
-    Given an xml file <xml_file>
+    Given an xml file "style_element_references.xml"
     When  the document has an extent of "100px 100px"
     And   it contains style "s1"
     And   style "s1" has attribute "padding" set to "10px"
@@ -65,7 +60,7 @@ Feature: Remove style elements that refer to other style elements
 
 
   Scenario: Convert padding specifed on 2 styles applied to a region to padding specified only on region when padding is only on style
-    Given an xml file <xml_file>
+    Given an xml file "style_element_references.xml"
     When  the document has an extent of "100px 100px"
     And   it contains style "s1"
     And   style "s1" has attribute "padding" set to "10px"
@@ -83,7 +78,7 @@ Feature: Remove style elements that refer to other style elements
 
 
   Scenario: Convert padding specifed on 2 styles where one inherits from another applied to a region to padding specified only on region when padding is only on style
-    Given an xml file <xml_file>
+    Given an xml file "style_element_references.xml"
     When  the document has an extent of "100px 100px"
     And   it contains style "s1"
     And   style "s1" has attribute "padding" set to "10px"

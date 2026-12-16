@@ -1,10 +1,6 @@
 @styles @document @ebuttd_conversion @fontSize
 Feature: Convert fontSize from EBU-TT Live to EBU-TT-D when two elements reference the same style
 
-  Examples:
-  | local_time_mapping | xml_file                           | style_attribute | style_attribute2 |
-  | 00:00:00           | ebuttd_fontsize_same_style_ref.xml | tts:fontSize    | tts:lineHeight   |
-
   # Both the div and the p in the XML file reference style S1, unlike the fontsize inheritance test.
   # The fontSize can be set on the input in different units.
   # The converted output sets percentage unit single value font sizes only.
@@ -12,14 +8,14 @@ Feature: Convert fontSize from EBU-TT Live to EBU-TT-D when two elements referen
   # If not region element, calculation is relative to parent element's font size; otherwise, relative to the Computed Cell Size.
   # The (first) horizontal component of two component font sizes is ignored in the conversion.
 
-  Scenario: Inherited font size calculation
-    Given an xml file <xml_file>
+  Scenario Outline: Inherited font size calculation
+    Given an xml file "ebuttd_fontsize_same_style_ref.xml"
     When it has a cell resolution of <cell_resolution>
     And it has extent of <extent>
-    And it contains style S1 with <style_attribute> value <S1_value>
-    And S1 contains <style_attribute2> value <S1_value2>
+    And it contains style S1 with <tts:fontSize> value <S1_value>
+    And S1 contains <tts:lineHeight> value <S1_value2>
     And the document is generated
-    And the document is converted to EBUTTD with <local_time_mapping>
+    And the document is converted to EBUTTD with local time mapping "00:00:00"
     Then EBUTTD document is valid
     And the EBUTTD has div fontSize <ttd_div_fontSize>
     And the EBUTTD has div lineHeight of <ttd_div_lineHeight>

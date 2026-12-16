@@ -1,6 +1,6 @@
 from unittest import TestCase
 import os
-from ebu_tt_live.utils import compare_xml
+from testing.utils import compare_xml
 from ebu_tt_live.documents import EBUTT1Document
 from pyxb.exceptions_ import UnrecognizedAttributeError
 

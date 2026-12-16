@@ -6,7 +6,7 @@ Feature: Converting EBU-TT Part 1 files
 @skip
 # skip until documentIdentifier in head metadata is supported
   Scenario: Pass conversion check with documentIdentifier in head metadata
-    Given an xml file <xml_file>
+    Given an xml file "ebutt1_template.xml"
     When the document head metadata contains a documentIdentifier element
     And the document contains a "styling" element
     And the document contains a "style" element
@@ -18,7 +18,7 @@ Feature: Converting EBU-TT Part 1 files
     And the sequenceIdentifier is "headDocId"
 
   Scenario: Pass conversion check with documentIdentifier in document metadata and converter set to use documentIdentifier as a sequenceIdentifier
-    Given an xml file <xml_file>
+    Given an xml file "ebutt1_template.xml"
     When the documentMetadata contains a documentIdentifier element
     And the document contains a "styling" element
     And the document contains a "style" element
@@ -32,7 +32,7 @@ Feature: Converting EBU-TT Part 1 files
 
 
   Scenario: Pass conversion check with documentIdentifier in document metadata and converter set not to use documentIdentifier as a sequenceIdentifier
-    Given an xml file <xml_file>
+    Given an xml file "ebutt1_template.xml"
     When the documentMetadata contains a documentIdentifier element
     And the document contains a "styling" element
     And the document contains a "style" element
@@ -46,7 +46,7 @@ Feature: Converting EBU-TT Part 1 files
     And the sequenceIdentifier is "BDDSEQID"
 
   Scenario: Pass conversion check with no documentIdentifier
-    Given an xml file <xml_file>
+    Given an xml file "ebutt1_template.xml"
     When the document contains a "styling" element
     And the document contains a "style" element
     And the document contains a "layout" element
@@ -56,8 +56,8 @@ Feature: Converting EBU-TT Part 1 files
     Then the EBU-TT-Live document is valid
     And the sequenceIdentifier is "TestConverter"
 
-  Scenario: Pass conversion check with non-smpte timebase
-    Given an xml file <xml_file>
+  Scenario Outline: Pass conversion check with non-smpte timebase
+    Given an xml file "ebutt1_template.xml"
     When the document contains a "styling" element
     And the document contains a "style" element
     And the document contains a "layout" element
@@ -72,8 +72,8 @@ Feature: Converting EBU-TT Part 1 files
       | media    |
       | clock    |
 
-  Scenario: Pass conversion check with smpte timebase
-    Given an xml file <xml_file>
+  Scenario Outline: Pass conversion check with smpte timebase
+    Given an xml file "ebutt1_template.xml"
     When the document contains a "styling" element
     And the document contains a "style" element
     And the document contains a "layout" element

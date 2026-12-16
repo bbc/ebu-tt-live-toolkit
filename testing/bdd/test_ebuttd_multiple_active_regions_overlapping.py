@@ -1,9 +1,13 @@
 import pytest
-from pytest_bdd import scenarios, when, then, parsers
-from ebu_tt_live.errors import OverlappingActiveElementsError, RegionExtendingOutsideDocumentError
+from pytest_bdd import parsers, scenarios, then, when
+
+from ebu_tt_live.documents import EBUTT3Document, EBUTTDDocument
 from ebu_tt_live.documents.converters import EBUTT3EBUTTDConverter
-from ebu_tt_live.documents import EBUTT3Document
-from ebu_tt_live.documents import EBUTTDDocument
+from ebu_tt_live.errors import (
+    OverlappingActiveElementsError,
+    RegionExtendingOutsideDocumentError,
+)
+from testing.bdd.conftest import legacy_name
 
 scenarios('features/timing/ebuttd_multiple_active_regions_overlapping.feature')
 
@@ -16,6 +20,7 @@ def when_it_contains_region(test_context, template_dict, region_id):
     template_dict['regions'].append(region)
     test_context[region_id] = region
 
+
 @when(parsers.parse('it has p_element "{p_id}"'))
 def when_it_contains_p_element(test_context, template_dict, p_id):
     if 'p_elements' not in template_dict:
@@ -24,60 +29,83 @@ def when_it_contains_p_element(test_context, template_dict, p_id):
     template_dict['p_elements'].append(p_element)
     test_context[p_id] = p_element
 
-@when(parsers.parse('p_element "{p_id}" has attribute "{attribute}" set to <p1_begin>'))
-def when_p1_has_attribute_begin(test_context, p_id, attribute ,p1_begin):
-    test_context[p_id][attribute] = p1_begin
 
-@when(parsers.parse('p_element "{p_id}" has attribute "{attribute}" set to <p1_end>'))
-def when_p1_has_attribute_end(test_context, p_id, attribute ,p1_end):
-    test_context[p_id][attribute] = p1_end
+@when(**legacy_name(
+    name='p_element "p1" has attribute "begin" set to <attr_value>'))
+def when_p1_has_attribute_begin(test_context, attr_value):
+    test_context["p1"]["begin"] = attr_value
 
-@when(parsers.parse('p_element "{p_id}" has attribute "{attribute}" set to <p2_begin>'))
-def when_p2_has_attribute_begin(test_context, p_id, attribute ,p2_begin):
-    test_context[p_id][attribute] = p2_begin
 
-@when(parsers.parse('p_element "{p_id}" has attribute "{attribute}" set to <p2_end>'))
-def when_p2_has_attribute_end(test_context, p_id, attribute ,p2_end):
-    test_context[p_id][attribute] = p2_end
+@when(**legacy_name(name='p_element "p1" has attribute "end" set to <p1_end>'))
+def when_p1_has_attribute_end(test_context, p1_end):
+    test_context["p1"]["end"] = p1_end
 
-@when(parsers.parse('p_element "{p_id}" has attribute "{attribute}" set to "{value}"'))
-def when_p_element_has_attribute(test_context, p_id, attribute ,value):
+
+@when(**legacy_name(
+    name='p_element "p2" has attribute "begin" set to <p2_begin>'))
+def when_p2_has_attribute_begin(test_context, p2_begin):
+    test_context["p2"]["begin"] = p2_begin
+
+
+@when(**legacy_name(name='p_element "p2" has attribute "end" set to <p2_end>'))
+def when_p2_has_attribute_end(test_context, p2_end):
+    test_context["p2"]["end"] = p2_end
+
+
+@when(parsers.parse(
+    'p_element "{p_id}" has attribute "{attribute}" set to "{value}"'))
+def when_p_element_has_attribute(test_context, p_id, attribute, value):
     test_context[p_id][attribute] = value
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r1_origin>'))
-def when_region1_has_attribute_origin(test_context, region_id, attribute ,r1_origin):
-    test_context[region_id][attribute] = r1_origin
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r1_extent>'))
-def when_region1_has_attribute_extent(test_context, region_id, attribute ,r1_extent):
-    test_context[region_id][attribute] = r1_extent
+@when(**legacy_name(
+    name='region "r1" has attribute "origin" set to <attr_value>'))
+def when_region1_has_attribute_origin(test_context, attr_value):
+    test_context["r1"]["origin"] = attr_value
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r2_origin>'))
-def when_region2_has_attribute_origin(test_context, region_id, attribute ,r2_origin):
-    test_context[region_id][attribute] = r2_origin
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r2_extent>'))
-def when_region2_has_attribute_extent(test_context, region_id, attribute ,r2_extent):
-    test_context[region_id][attribute] = r2_extent
+@when(**legacy_name(
+    name='region "r1" has attribute "extent" set to <r1_extent>'))
+def when_region1_has_attribute_extent(test_context, r1_extent):
+    test_context["r1"]["extent"] = r1_extent
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r3_origin>'))
-def when_region3_has_attribute_origin(test_context, region_id, attribute ,r3_origin):
-    test_context[region_id][attribute] = r3_origin
 
-@when(parsers.parse('region "{region_id}" has attribute "{attribute}" set to <r3_extent>'))
-def when_region3_has_attribute_extent(test_context, region_id, attribute ,r3_extent):
-    test_context[region_id][attribute] = r3_extent
+@when(**legacy_name(
+    name='region "r2" has attribute "origin" set to <r2_origin>'))
+def when_region2_has_attribute_origin(test_context, r2_origin):
+    test_context["r2"]["origin"] = r2_origin
+
+
+@when(**legacy_name(
+    name='region "r2" has attribute "extent" set to <r2_extent>'))
+def when_region2_has_attribute_extent(test_context, r2_extent):
+    test_context["r2"]["extent"] = r2_extent
+
+
+@when(**legacy_name(
+    name='region "r3" has attribute "origin" set to <r3_origin>'))
+def when_region3_has_attribute_origin(test_context, r3_origin):
+    test_context["r3"]["origin"] = r3_origin
+
+
+@when(**legacy_name(
+    name='region "r3" has attribute "extent" set to <r3_extent>'))
+def when_region3_has_attribute_extent(test_context, r3_extent):
+    test_context["r3"]["extent"] = r3_extent
+
 
 @when(parsers.parse('it contains element with region1 "{region_id}"'))
 def when_element_has_attribute_region1(template_dict, region_id):
     template_dict['text_region1'] = region_id
+
 
 @when(parsers.parse('it contains element with region2 "{region_id}"'))
 def when_element_has_attribute_region2(template_dict, region_id):
     template_dict['text_region2'] = region_id
 
 
-@then(parsers.parse('application should exit with error OverlappingActiveElementsError'))
+@then(parsers.parse(
+    'application should exit with error OverlappingActiveElementsError'))
 def then_application_should_exit_overlapping_active_region_error(
         test_context, template_dict):
     match_string = "The EBU-TT-D spec forbids overlapping active areas. " \
@@ -101,14 +129,18 @@ def then_application_should_exit_overlapping_active_region_error(
             test_context["converted_bindings"])
         ebuttd_document.validate()
 
+
 @when('the EBU-TT-Live document is converted to a EBU-TT-D')
 def convert_to_ebuttd(test_context):
-      ebuttd_converter = EBUTT3EBUTTDConverter(None)
-      converted_bindings = ebuttd_converter.convert_document(test_context['document'].binding)
-      test_context["converted_bindings"] = converted_bindings
+    ebuttd_converter = EBUTT3EBUTTDConverter(None)
+    converted_bindings = ebuttd_converter.convert_document(test_context['document'].binding)
+    test_context["converted_bindings"] = converted_bindings
 
-@then(parsers.parse('application should exit with error RegionExtendingOutsideDocumentError'))
+
+@then(parsers.parse(
+    'application should exit with error RegionExtendingOutsideDocumentError'))
 def then_application_should_exit_with_region_error(test_context, template_dict, template_file):
-    with pytest.raises(RegionExtendingOutsideDocumentError) as e:
-        ebuttd_document = EBUTTDDocument.create_from_raw_binding(test_context["converted_bindings"])
+    with pytest.raises(RegionExtendingOutsideDocumentError):
+        ebuttd_document = EBUTTDDocument.create_from_raw_binding(
+            test_context["converted_bindings"])
         ebuttd_document.validate()

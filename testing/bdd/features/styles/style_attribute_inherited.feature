@@ -1,17 +1,13 @@
 @styles @document @inherited
 Feature: Compute style attribute on a single EBU-TT Live element
 
-  Examples:
-  | xml_file                      |
-  | style_attribute_inherited.xml |
-
-
   # Inheritance: region (S1) > div (S2) > p (S3) > span (S4)
-  Scenario: Inheritable style attributes
-    Given an xml file <xml_file>
-    When it has a cell resolution of "32 15"
-    And it has extent of "320px 150px"
-    And it contains style S1 with <style_attribute> value <S1_value>
+  Scenario Outline: Inheritable style attributes
+    Given an xml file "style_attribute_inherited.xml"
+    And it has the following template variables
+      | cell_resolution | extent      |
+      | 32 15           | 320px 150px |
+    When it contains style S1 with <style_attribute> value <S1_value>
     And it contains style S2 with <style_attribute> value <S2_value>
     And it contains style S3 with <style_attribute> value <S3_value>
     And it contains style S4 with <style_attribute> value <S4_value>
@@ -42,8 +38,8 @@ Feature: Compute style attribute on a single EBU-TT Live element
     |           |          |                |          | tts:wrapOption       | span1   | wrap           |
 
 
-  Scenario: Circular style references should fail
-    Given an xml file <xml_file>
+  Scenario Outline: Circular style references should fail
+    Given an xml file "style_attribute_inherited.xml"
     When it contains style S1 with <style_attribute> value <S1_value>
     And it contains style S2 with <style_attribute> value <S2_value>
     And it contains style S3 with <style_attribute> value <S3_value>

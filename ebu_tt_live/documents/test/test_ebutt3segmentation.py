@@ -1,11 +1,12 @@
 
-from unittest import TestCase
 from datetime import timedelta
+from unittest import TestCase
+
 from ebu_tt_live import bindings
 from ebu_tt_live.bindings import ebuttdt as datatypes
 from ebu_tt_live.bindings import ebuttm as metadata
-from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 from ebu_tt_live.bindings import load_types_for_document
+from ebu_tt_live.documents.ebutt3 import EBUTT3Document
 
 
 class TestEBUTT3DocumentSegment(TestCase):

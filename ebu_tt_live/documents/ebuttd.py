@@ -1,21 +1,20 @@
 import logging
 from xml.dom import minidom
-from .base import SubtitleDocument, TimeBase
+
 from ebu_tt_live import bindings
-from ebu_tt_live.bindings.converters.ebutt3_ebuttd import EBUTT3EBUTTDConverter
 from ebu_tt_live.documents.time_utils import TimelineUtilMixin
-from datetime import timedelta
+
+from .base import SubtitleDocument
+
 log = logging.getLogger(__name__)
 document_logger = logging.getLogger('document_logger')
 
 
 class EBUTTDDocument(SubtitleDocument, TimelineUtilMixin):
 
-    _ebuttd_content = None
-    _implicit_ns = None
-
     # Encoding to use when creating XML representations
     _encoding = 'UTF-8'
+    _implicit_ns = False
 
     def __init__(self, lang):
         self.load_types_for_document()
@@ -56,7 +55,8 @@ class EBUTTDDocument(SubtitleDocument, TimelineUtilMixin):
         # NOTE: This is a workaround to make the bindings accept separate root element identities
         # for the same name. tt comes in but we rename it to ttd to make the xsd validate.
         cls.load_types_for_document()
-        xml_dom = minidom.parseString(xml)
+        xml_dom = minidom.parseString(xml)  # TODO: Fix to take bytes
+        assert xml_dom.documentElement is not None
         if xml_dom.documentElement.namespaceURI == 'http://www.w3.org/ns/ttml':
             if xml_dom.documentElement.prefix is not None and \
                xml_dom.documentElement.prefix != '' and \
@@ -90,12 +90,12 @@ class EBUTTDDocument(SubtitleDocument, TimelineUtilMixin):
             )
 
     def get_xml(self, indent=None, newl=None):
-        return str(self._ebuttd_content.toxml(
+        return self._ebuttd_content.toxml(
             encoding=self._encoding,
             bds=self._get_bds(),
             indent=indent,
             newl=newl
-        ), encoding=self._encoding)
+        )
 
     def get_dom(self):
         return self._ebuttd_content.toDOM(

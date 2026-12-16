@@ -1,14 +1,8 @@
 Feature: Multiple active regions overlapping
 
+    Scenario Outline: Multiple active regions that overlap the application shall exit with an error.
 
-        Examples:
-            | xml_file                       |
-            | active_regions_overlapping.xml |
-
-
-    Scenario: Multiple active regions that overlap the application shall exit with an error.
-
-        Given an xml file <xml_file>
+        Given an xml file "active_regions_overlapping.xml"
         When  it has region "r1"
         And   region "r1" has attribute "origin" set to <r1_origin>
         And   region "r1" has attribute "extent" set to <r1_extent>
@@ -34,9 +28,9 @@ Feature: Multiple active regions overlapping
             | 9.23% 26.15%  | 75.25% 9%  | 70% 10%    | 14% 17%      | 00:12:25.421 | 00:18:25.123 | 00:15:25.542 | 00:16:23.220 |
             | 1.23% 12.15%  | 40.25% 10% | 33.56% 15% | 10.23% 1.12% | 01:12:25.421 | 01:18:25.123 | 01:15:25.542 | 01:16:23.220 |
 
-    Scenario: Regions extending outside the root container region
+    Scenario Outline: Regions extending outside the root container region
 
-        Given an xml file <xml_file>
+        Given an xml file "active_regions_overlapping.xml"
         When  it has region "r1"
         And   region "r1" has attribute "origin" set to <r1_origin>
         And   region "r1" has attribute "extent" set to <r1_extent>

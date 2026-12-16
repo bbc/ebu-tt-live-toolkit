@@ -1,8 +1,9 @@
 
 from unittest import TestCase
-from unittest import skip, SkipTest
+
+from pyxb import SimpleTypeValueError
+
 from ebu_tt_live.bindings import ebuttdt
-from pyxb import SimpleTypeValueError, SimpleFacetValueError
 
 
 class TestPixelFontSizeType(TestCase):
@@ -57,7 +58,8 @@ class TestPixelOriginType(TestCase):
     _type_class = ebuttdt.PixelOriginType
 
     def test_simple_1dim(self):
-        self.assertRaises(SimpleTypeValueError, self._type_class, self._test_string_1)
+        self.assertRaises(
+            SimpleTypeValueError, self._type_class, self._test_string_1)
 
     def test_simple_2dim(self):
         instance = self._type_class(self._test_string_2)

@@ -1,10 +1,6 @@
 @styles @document @ebuttd_conversion @fontSize
 Feature: Convert fontSize from EBU-TT Live to EBU-TT-D where inherited font sizes are present.
 
-  Examples:
-  | local_time_mapping | xml_file                      |
-  | 00:00:00           | ebuttd_fontsize_inherited.xml |
-
   # Each of region, div, and p can have different font sizes specified in different units.
   # These are specified by referencing different style elements, unlike the same style ref feature.
   # The converted output sets percentage unit single value font sizes only.
@@ -13,15 +9,15 @@ Feature: Convert fontSize from EBU-TT Live to EBU-TT-D where inherited font size
   # If not region element, calculation is relative to parent element's font size; otherwise, relative to the Computed Cell Size.
   # The (first) horizontal component of two component font sizes is ignored in the conversion.
 
-  Scenario: Inherited font size calculation
-    Given an xml file <xml_file>
+  Scenario Outline: Inherited font size calculation
+    Given an xml file "ebuttd_fontsize_inherited.xml"
     When it has a cell resolution of <cell_resolution>
     And it has extent of <extent>
     And it has region fontSize of <region_fontSize>
     And it has div fontSize of <div_fontSize>
     And it has p fontSize of <p_fontSize>
     And the document is generated
-    And the document is converted to EBUTTD with <local_time_mapping>
+    And the document is converted to EBUTTD with local time mapping "00:00:00"
     Then EBUTTD document is valid
     And the EBUTTD has region fontSize <ttd_region_fontSize>
     And the EBUTTD has div fontSize <ttd_div_fontSize>

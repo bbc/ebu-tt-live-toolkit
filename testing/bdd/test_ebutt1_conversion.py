@@ -8,12 +8,14 @@ def when_document_contains_element(template_dict, element):
     template_dict[element] = True
 
 
-@when(parsers.parse('the document head metadata contains a documentIdentifier element'))
+@when(parsers.parse(
+    'the document head metadata contains a documentIdentifier element'))
 def when_document_head_metadata_contains_documentIdentifier(template_dict):
     template_dict['head_metadata_documentIdentifier'] = True
 
 
-@when(parsers.parse('the documentMetadata contains a documentIdentifier element'))
+@when(parsers.parse(
+    'the documentMetadata contains a documentIdentifier element'))
 def when_documentMetadata_contains_documentIdentifier(template_dict):
     template_dict['doc_metadata_documentIdentifier'] = True
 

@@ -1,19 +1,43 @@
-[tool.poetry]
-version = '3.0.3'
+[project]
+version = '3.1.0'
 name = 'ebu-tt-live'
 description = 'EBU-TT Part 3 library implementing Specification EBU-3370'
-license = "BSD3"
+license = "BSD-3-Clause"
 authors = []
 readme = "README.md"
-packages = [
-    { include = "ebu_tt_live" }
-    ]
-include = [
-    { path = "ebu_tt_live.examples/*.txt" },
-    { path = "ebu_tt_live.examples/*.json" }
-    ]
+requires-python = "~=3.14.0"
+dependencies = [
+    "configobj ~= 5.0.9",
+    "pyyaml ~= 6.0.3",
+    "autobahn ~= 26.7.1",
+    "nltk ~= 3.10.3",
+    "sortedcontainers ~= 2.4.0",
+    "sphinxcontrib-plantuml ~= 0.31",
+    "sphinx-rtd-theme ~= 3.1.0",
+    "pyxb-x ~= 1.2.6.3",
+    "configmanners @ git+https://github.com/twobraids/configmanners.git@bff28a98cb45dde1b75f52ba3a3ac572a96885eb",
+    "twisted ~= 26.4.0",
+]
 
-[tool.poetry.scripts]
+[tool.setuptools]
+packages = [
+    "ebu_tt_live",
+    "ebu_tt_live.bindings",
+    "ebu_tt_live.clocks",
+    "ebu_tt_live.scripts",
+    "ebu_tt_live.twisted",
+    "ebu_tt_live.node",
+    "ebu_tt_live.documents",
+    "ebu_tt_live.examples",
+    "ebu_tt_live.examples.config",
+    "testing"
+    ]
+include-package-data = true
+
+[tool.setuptools.package-data]
+    "ebu_tt_live.examples" = ['*.txt', '*.json', 'config/*.json']
+
+[project.scripts]
 ebu-dummy-encoder = 'ebu_tt_live.scripts.ebu_dummy_encoder:main'
 ebu-interactive-shell = 'ebu_tt_live.scripts.ebu_interactive_shell:main'
 ebu-simple-consumer = 'ebu_tt_live.scripts.ebu_simple_consumer:main'
@@ -24,35 +48,28 @@ ebu-ebuttd-encoder = 'ebu_tt_live.scripts.ebu_ebuttd_encoder:main'
 ebu-run = 'ebu_tt_live.scripts.ebu_run:main'
 validator = 'ebu_tt_live.scripts.validator:main'
 
-[tool.poetry.dependencies]
-python = "^3.11.3"
-ipdb = "^0.13.13"
-configobj = "^5.0.8"
-pyyaml = "^6.0.1"
-autobahn = "^20.0.0"
-nltk = "^3.8.1"
-sortedcontainers = "^2.4.0"
-six = "^1.16.0"
-sphinxcontrib-plantuml = "^0.26"
-sphinx-rtd-theme = "^1.3.0"
-pyxb-x = "^1.2.6.1"
-configmanners = { git = "https://github.com/twobraids/configmanners.git", rev = "bff28a98cb45dde1b75f52ba3a3ac572a96885eb" }
-twisted = "^23.8.0"
+[dependency-groups]
+dev = [
+    "coverage == 7.16.2",
+    "coveralls >= 4.1.0",
+    "ipython == 9.17.1",
+    "Jinja2 ~= 3.1.6",
+    "mock ~= 5.2.0",
+    "myst-parser == 5.1.0",
+    "pytest ~= 9.1.1",
+    "pytest-bdd == 8.1.0",
+    "pytest-cov ~= 7.1.0",
+    "pytest-mock ~= 3.15.1",
+    "pytest-subtests ~= 0.15.0",
+    "pytest-twisted ~= 1.14.3",
+    "pytest-runner ~= 6.0.1",
+    "ruff == 0.16.9",
+    "setuptools == 84.0.0",
+    "sphinx ~= 9.1.0",
+    "sphinx-autobuild ~= 2025.8.25",
+]
 
-[tool.poetry.group.dev.dependencies]
-sphinx-autobuild = "^2021.3.14"
-recommonmark = "^0.7.1"
-pytest = "^7.4.3"
-pytest-bdd = "<4"
-pytest-cov = "^4.1.0"
-pytest-mock = "^3.11.1"
-pytest-subtests = "^0.11.0"
-pytest-twisted = "^1.14.0"
-pytest-runner = "^6.0.1"
-Jinja2 = "^3.1.2"
-mock = "^5.1.0"
-sphinx = "^5.3.0"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
